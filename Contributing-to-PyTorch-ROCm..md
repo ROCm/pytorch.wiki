@@ -1,7 +1,4 @@
-1) Use this Docker Container: 
-2) 
-
-In general, you'll want to 
+**Using the Docker Image:**
 
 
 **Using the HIP Tracer:**
@@ -9,6 +6,9 @@ In general, you'll want to
 The HIP Software Stack provides relevant traces for HIP API calls. This provides a simple way to see what's going on under the hood in the HIP stack while debugging PyTorch ROCm.
 
 `HIP_TRACE_API=1 HIP_PRINT_ENV=1 HIP_DB=1 python`
+
+**Example output:**
+![](https://image.ibb.co/mjG06y/Screen_Shot_2018_07_20_at_2_53_57_PM.png)
 
 **API_TRACE MACRO**
 ![](https://image.ibb.co/cYWYRy/Screen_Shot_2018_07_20_at_1_52_28_PM.png)
