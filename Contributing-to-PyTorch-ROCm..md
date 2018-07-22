@@ -16,7 +16,7 @@ The HIP Software Stack provides relevant traces for HIP API calls. This provides
 **Example usage for HIP_INIT_API**
 ![](https://image.ibb.co/kKjbeJ/Screen_Shot_2018_07_20_at_1_49_27_PM.png)
 
-Both of these variables are implicitly declared in the preprocessing stage:
+**Both of these variables are implicitly declared in the preprocessing stage:**
 
 \_\_VA_ARGS\_\_ the variadic arguments from the HIP_INIT_API call.
 
