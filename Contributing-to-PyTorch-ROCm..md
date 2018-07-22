@@ -19,4 +19,5 @@ The HIP Software Stack provides relevant traces for HIP API calls. This provides
 **Both of these variables are implicitly declared during the preprocessing stage:**
 
 \_\_VA_ARGS\_\_ the variadic arguments from the HIP_INIT_API call.
+
 \_\_func\_\_ holds the name of the current function in string form.
