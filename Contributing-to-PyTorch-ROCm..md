@@ -5,7 +5,7 @@
 **Setting up PyTorch ROCm**
 1) **Docker:** Download the Docker Image.
 2) **Git Pull:** If necessary, git pull the latest version of PyTorch.
-3) **Transpile CUDA->HIP:** Invoke the transpiler **transpile.py**
+3) **Transpile Source:** Invoke the transpiler **transpile.py**
 
 You should see PyTorch installing from the **pytorch_amd** folder, which contains the CUDA -> HIP transpiled code.
 
