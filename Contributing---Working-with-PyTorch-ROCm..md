@@ -8,6 +8,7 @@ _Note: Please have ROCm 1.8.2 installed & working on your system._
 You should see PyTorch installing from the **pytorch_amd** folder, which contains the CUDA -> HIP transpiled code.
 
 **Developer Flow**
+
 4) Make changes to the PyTorch source code (/pytorch).
 5) Invoke the CUDA->HIP Invoke the transpiler again "transpile.py"
 6) Navigate to the pytorch_amd directory, and as usual, run "python setup.py install"
