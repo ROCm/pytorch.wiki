@@ -1,19 +1,19 @@
-**Quick Start Guide**
-_Note: Please have ROCm 1.8.2 installed & working on your system._
+# **Quick Start Guide**
 
-1) **Docker:** Download the Docker Image: 
-2) **Git Pull:** Git pull the latest PyTorch changes from master.
-3) **Transpile CUDA->HIP:** Invoke the transpiler "transpile.py"
+**Note: Please have ROCm 1.8.2 installed on your system.**
+
+**Setting up PyTorch ROCm**
+1) **Docker:** Download the Docker Image.
+2) **Git Pull:** If necessary, git pull the latest version of PyTorch.
+3) **Transpile CUDA->HIP:** Invoke the transpiler **transpile.py**
 
 You should see PyTorch installing from the **pytorch_amd** folder, which contains the CUDA -> HIP transpiled code.
 
 **Developer Flow**
 
-4) Make changes to the PyTorch source code (/pytorch).
+4) Make changes to the PyTorch source code in /root/pytorch.
 5) Invoke the CUDA->HIP Invoke the transpiler again "transpile.py"
-6) Navigate to the pytorch_amd directory, and as usual, run "python setup.py install"
-
-The Transpiler will only invoke 
+6) Navigate to the /root/pytorch_amd directory, and as usual, run "python setup.py install"
 
 
 **The HIP API Tracer:**
