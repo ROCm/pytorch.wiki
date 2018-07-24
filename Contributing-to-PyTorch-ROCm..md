@@ -19,8 +19,9 @@ You should see PyTorch installing from the **pytorch_amd** folder, which contain
 **The HIP API Tracer:**
 
 The HIP Software Stack provides informative traces for HIP API invocations. This provides a simple way to see what's going on under the hood in the HIP stack while debugging PyTorch ROCm.
+Note: Usage of "HIP_LAUNCH_BLOCKING=1" runs kernels synchronously, creating a more clear stack trace.
 
-`HIP_TRACE_API=1 HIP_PRINT_ENV=1 HIP_DB=1 python`
+`HIP_LAUNCH_BLOCKING=1 HIP_TRACE_API=1 HIP_PRINT_ENV=1 HIP_DB=1 python`
 
 **Example output:**
 ![](https://image.ibb.co/mjG06y/Screen_Shot_2018_07_20_at_2_53_57_PM.png)
