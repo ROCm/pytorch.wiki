@@ -15,6 +15,8 @@ You should see PyTorch installing from the **pytorch_amd** folder, which contain
 5) Invoke the CUDA->HIP Invoke the transpiler again "transpile.py"
 6) Navigate to the /root/pytorch_amd directory, and as usual, run "python setup.py install"
 
+** ROCm GDB: **
+https://github.com/RadeonOpenCompute/ROCm-Debugger
 
 **The HIP API Tracer:**
 
