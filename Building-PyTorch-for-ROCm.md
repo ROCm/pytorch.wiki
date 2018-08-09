@@ -1,39 +1,39 @@
 This is a quick guide to setup PyTorch with ROCm support inside a docker container.  Assumes a .deb based system.
 
-1) Install or update rocm-dev on the host system:<br>
+1) **Install or update rocm-dev on the host system:**<br>
 `sudo apt-get install rocm-dev`<br>
 or<br>
 `sudo apt-get update`<br>
 `sudo apt-get upgrade`<br>
 
-2) Download and extract pytorch dockerfile:<br>
+2) **Download and extract pytorch dockerfile:**<br>
 `wget`
 
-3) Build docker image with:<br>
+3) **Build docker image:**<br>
 `cd pytorch_docker`<br>
 `sudo docker build .`<br>
 This should complete with a message "Successfully built <image_id>"
 
-4) Start a docker container using the new image:<br>
+4) **Start a docker container using the new image**:<br>
 `sudo docker run -it -v $HOME:/data --privileged --rm --device=/dev/kfd --device=/dev/dri --group-add video`<br>
 FIXME: add notes
 
-5) Clone pytorch master (on to the host):<br>
+5) **Clone pytorch master (on to the host)**:<br>
    `cd ~`<br>
    `git clone http://`<br>
    `cd pytorch`<br>
    `git submodule init`<br>
    `git submodule update`<br>
 
-6) Run "hipify" to prepare source code (in the container):<br>
+6) **Run "hipify" to prepare source code (in the container)**:<br>
    `cd /data/pytorch/`<br>
    `python3 tools/amd_build/build_pytorch_amd.py`<br>
 
-7) Build and install pytorch<br>
+7) **Build and install pytorch:**<br>
    `USE_ROCM=1 python3 setup.py install --user`<br>
     You may need to set `MAX_JOBS=n` to limit total memory usage.  If building fails try falling back to 4 of fewer jobs.
 
-8) Commit the container to preserve the pytorch install (from the host)<br>
+8) C**ommit the container to preserve the pytorch install (from the host):**<br>
    `sudo docker commit <container_id> -m 'pytorch installed'`<br>
 
 
