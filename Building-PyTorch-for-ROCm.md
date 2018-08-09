@@ -7,7 +7,7 @@ or<br>
 `sudo apt-get upgrade`<br>
 
 2) **Download and extract pytorch dockerfile:**<br>
-`wget`
+[Pytorch_Docker.tgz](Pytorch_Docker.tgz)
 
 3) **Build docker image:**<br>
 `cd pytorch_docker`<br>
@@ -16,7 +16,7 @@ This should complete with a message "Successfully built <image_id>"
 
 4) **Start a docker container using the new image**:<br>
 `sudo docker run -it -v $HOME:/data --privileged --rm --device=/dev/kfd --device=/dev/dri --group-add video`<br>
-FIXME: add notes
+Note: This will mount your host home directory on `/data` in the container.
 
 5) **Clone pytorch master (on to the host)**:<br>
    `cd ~`<br>
@@ -33,7 +33,7 @@ FIXME: add notes
    `USE_ROCM=1 python3 setup.py install --user`<br>
     You may need to set `MAX_JOBS=n` to limit total memory usage.  If building fails try falling back to 4 of fewer jobs.
 
-8) C**ommit the container to preserve the pytorch install (from the host):**<br>
+8) **Commit the container to preserve the pytorch install (from the host):**<br>
    `sudo docker commit <container_id> -m 'pytorch installed'`<br>
 
 
