@@ -1,4 +1,4 @@
-This is a quick guide to setup PyTorch with ROCm support inside a docker container.  Assumes a .deb based system.
+This is a quick guide to setup PyTorch with ROCm support inside a docker container.  Assumes a .deb based system. See [ROCm install](https://rocm.github.io/ROCmInstall.html) for supported operating systems and general information on the ROCm software stack.
 
 1) **Install or update rocm-dev on the host system:**<br>
 `sudo apt-get install rocm-dev`<br>
@@ -7,7 +7,7 @@ or<br>
 `sudo apt-get upgrade`<br>
 
 2) **Download and extract pytorch dockerfile:**<br>
-`wget`
+[Pytorch_Docker.tgz](Pytorch_Docker.tgz)
 
 3) **Build docker image:**<br>
 `cd pytorch_docker`<br>
@@ -16,11 +16,11 @@ This should complete with a message "Successfully built <image_id>"
 
 4) **Start a docker container using the new image**:<br>
 `sudo docker run -it -v $HOME:/data --privileged --rm --device=/dev/kfd --device=/dev/dri --group-add video`<br>
-FIXME: add notes
+Note: This will mount your host home directory on `/data` in the container.
 
 5) **Clone pytorch master (on to the host)**:<br>
    `cd ~`<br>
-   `git clone http://`<br>
+   `git clone https://github.com/pytorch/pytorch.git` or `git clone https://github.com/ROCmSoftwarePlatform/pytorch.git`<br>
    `cd pytorch`<br>
    `git submodule init`<br>
    `git submodule update`<br>
@@ -30,10 +30,10 @@ FIXME: add notes
    `python3 tools/amd_build/build_pytorch_amd.py`<br>
 
 7) **Build and install pytorch:**<br>
-   `USE_ROCM=1 python3 setup.py install --user`<br>
-    You may need to set `MAX_JOBS=n` to limit total memory usage.  If building fails try falling back to 4 of fewer jobs.
+   `USE_ROCM=1 MAX_JOBS=4 python3 setup.py install --user`<br>
+    Use`MAX_JOBS=n` to limit peak memory usage.  If building fails try falling back to fewer jobs.
 
-8) C**ommit the container to preserve the pytorch install (from the host):**<br>
+8) **Commit the container to preserve the pytorch install (from the host):**<br>
    `sudo docker commit <container_id> -m 'pytorch installed'`<br>
 
 
