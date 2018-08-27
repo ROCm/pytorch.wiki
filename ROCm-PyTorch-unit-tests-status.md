@@ -1,20 +1,101 @@
+### Summary of unit tests:
+
 _Legend::: N: Unittest group name, T: Total tests, F: Failed, E: Errors, S: Skipped, EF: Expected Failures, P: Passed, PR: Pass rate, CM: Comments/Modifications_  
 
     N			T	F	E	S	EF	P	PR	CM
     test_autograd		842	0	0	49	0	793	94.18%
-    test_cpp_extensions						0	0.0%	
+    test_c10d									Not enabled yet (ready for testing?)   
+    test_cpp_extensions								Not enabled yet
     test_cuda		2033	0	0	551	0	1482	72.90%
     test_dataloader		43	0	0	2	0	41	95.35%
-    test_distributed						0	0.0%
-    test_distributions	175	0	0	36	0	139	79.43%
+    test_distributed								Not enabled yet
+    test_distributions								Not enabled yet
     test_indexing		46	0	0	0	0	46	100.00%
     test_jit		1149	0	0	79	6	1064	92.60%
     test_legacy_nn		416	0	0	75	0	341	81.97%
-    test_multiprocessing						0	0.0%
-    test_nccl							0	0.0%
+    test_multiprocessing								Not enabled yet
+    test_nccl									Not enabled yet
     test_nn			1209	0	0	385		824	68.16%
     test_optim		34	0	0	2	0	32	94.12%
     test_sparse		581			198		383	65.92%
     test_torch		375	0	0	46	0	329	87.73%
-    test_utils		154	0	0	4	0	150	97.40%
+    test_utils									Not enabled yet
     TOTAL			7057					5624	79.69%
+
+### Details of failing unit tests:  
+* **test_autograd**  
+
+Skip due to seg fault:  
+test_pin_memory at aten/src/ATen/RegisterCUDA.cpp:30 (JMD: works for me)  
+test_set_requires_grad_only_for_floats_cuda  
+
+Skip due to undefined symbol hiprngMakeMTGP32Constants:  
+test_rnn_backward_to_input_but_not_parameters_cuda  
+test_requires_grad_factory (failed in CI)  
+
+Skip due to 'LAPACK not found' error (Failed in CI):  
+test_pinverse  
+test_symeig_no_eigenvectors  
+gesv_batched*  
+test_potrf  
+
+Skip due to 'Memory access fault' (Failed in CI):  
+test_inputbuffer_add_multigpu  
+test_type_conversions  
+test_unused_output_gpu  
+
+
+* **test_dataloader**  
+
+Skip due to hang:  
+test_manager_unclean_exit (due to leaked semaphores (?)) (JMD: according to comments, seems to be python 2.7 issue)  
+
+
+* **test_jit**  
+
+Skip due to "RuntimeError: cannot compile a CUDA fusion group, CUDA is not enabled":  
+test_cpp  
+test_exp  
+test_fusion_distribute  
+test_lstm_fusion_concat  
+test_lstm_fusion_cuda  
+test_relu  
+test_tensor_number_math_cuda  
+test_comparison_ge_le  
+test_comparison_gt_lt  
+test_concat_fusion  
+test_ge_cuda  
+test_traced_module  
+JMD: will require us to enable CUDAFusionFunction which explicitly seems to call nvcc  
+
+
+* **test_optim**  
+
+Skip due to hang:  
+test_adamax (JMD: works for me but fails on CI)  
+test_rprop - hangs in a thrust kernel  
+
+
+* **test_torch**  
+
+Skip due to memory access page fault:  
+test_topk_noncontiguous_gpu (null pointer being passed to bitonic sort bitonicSortKVInPlace , it seems) JMD: fixed through gather changes, in branch  
+
+Skip due to seg fault:  
+test_half_tensor_cuda (due to build/aten/src/ATen/CUDAHalfType.cpp:2263)  
+test_print (due to build/aten/src/ATen/CUDAHalfType.cpp:151 _fill_)  
+
+Skip due to AssertionError:  
+test_norm_cuda (failing with "dim reduction failed for 0-norm")  
+
+Skip due to hang:  
+test_empty_full  
+
+Skip due to cublas runtime error:  
+test_blas_alpha_beta_empty  
+test_blas_empty  
+
+Skip due to RuntimeError:  
+test_pairwise_distance_empty (failing with "RuntimeError: cuda runtime error (1011) : hipErrorInvalidValue")  
+test_tensor_factories_empty (failing with "RuntimeError: cuda runtime error (1011) : hipErrorInvalidValue")  
+test_tensor_shape_empty (failing with "RuntimeError: cuda runtime error (1011) : hipErrorInvalidValue")  
