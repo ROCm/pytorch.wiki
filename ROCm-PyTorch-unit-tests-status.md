@@ -99,3 +99,17 @@ Skip due to RuntimeError:
 test_pairwise_distance_empty (failing with "RuntimeError: cuda runtime error (1011) : hipErrorInvalidValue")  
 test_tensor_factories_empty (failing with "RuntimeError: cuda runtime error (1011) : hipErrorInvalidValue")  
 test_tensor_shape_empty (failing with "RuntimeError: cuda runtime error (1011) : hipErrorInvalidValue")  
+
+
+* **test_cuda**  
+
+Skip due to assertion error:  
+8 test_\*Tensor_nonzero (Thrust issue; gives correct result for <=960 threads)  
+16 test_\*Tensor_prod\*dim + 16 test_\*Tensor_sum\*dim + 4 test_\*Tensor_norm_3\*dim (issue with kernelReduceContigDim and kernelReduceNoncontigDim_shared)  
+40 test_\*Tensor_sort\* + 24 test_\*Tensor_topk\* (Memory access fault due to bitonicSortKVInPlace (alternately fails with assertion error when not access faulting))  
+2 test_DoubleTensor_mean\*dim (Native elementwise_kernel with div_constant_impl<double>)  
+8 test_\*Tensor_mvlgamma\* (Native elementwise_kernel with div_add_impl<>)  
+12 test_\*Tensor_renorm\* (THCTensor_kernel_renorm ?)  
+
+Skip due to hang:  
+2 test_FloatTensor_mean\*dim (Native elementwise_kernel with div_constant_impl<float>)  
