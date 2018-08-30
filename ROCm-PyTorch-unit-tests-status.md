@@ -111,5 +111,19 @@ Skip due to assertion error:
 8 test_\*Tensor_mvlgamma\* (Native elementwise_kernel with div_add_impl<>)  
 12 test_\*Tensor_renorm\* (THCTensor_kernel_renorm ?)  
 
+Skip due to runtime error:  
+test_fft_ifft_rfft_irfft (due to undefined symbol: hipfftCreate)  
+test_from_sequence + test_randperm_cuda (due to undefined symbol: _ZN12_GLOBAL__N_112__float2halfEf)  
+test_DoubleTensor_inverse + test_FloatTensor_inverse + test_btrifact + test_btrisolve + (due to forced(?) rocblas internal error)  
+test_events + test_caching_pinned_memory + test_record_stream (due to 'NoneType' object has no attribute 'cudaEventCreateWithFlags')  
+test_streams (due to 'NoneType' object has no attribute 'cudaStreamQuery')  
+test_nvtx (due to "undefined symbol: nvtxMarkA")  
+test_bincount_cuda (due to hipErrorInvalidValue)  
+
 Skip due to hang:  
 2 test_FloatTensor_mean\*dim (Native elementwise_kernel with div_constant_impl<float>)  
+4 test_\*Tensor_add + 4 test_\*Tensor_add_ + 4 test_\*Tensor_sub + 4 test_\*Tensor_sub_ (Native elementwise_kernel with add_kernel_impl; float, double, int and long tensor tests pass for these)  
+10 test_\*Tensor_div\* (Native_elementwise_kernel with div_constant_impl; double, int and long tensor tests pass for these)  
+8 test_\*Tensor_mul\* (Native elementwise_kernel with mul_kernel_impl; float, double, int and long tensor tests pass for these)  
+8 test_\*Tensor_put_ + test_broadcast (TensorPutOp bug)  
+8 test_\*Tensor_take + 3 test_advancedindex\* + test_index + test_multinomial (TensorTakeOp bug)  
