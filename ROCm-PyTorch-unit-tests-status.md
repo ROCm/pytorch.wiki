@@ -113,12 +113,13 @@ Skip due to assertion error:
 
 Skip due to runtime error:  
 test_fft_ifft_rfft_irfft (due to undefined symbol: hipfftCreate)  
-test_from_sequence + test_randperm_cuda (due to undefined symbol: _ZN12_GLOBAL__N_112__float2halfEf)  
+test_from_sequence + test_randperm_cuda (due to undefined symbol: \_ZN12_GLOBAL__N_112__float2halfEf)  
 test_DoubleTensor_inverse + test_FloatTensor_inverse + test_btrifact + test_btrisolve + (due to forced(?) rocblas internal error)  
 test_events + test_caching_pinned_memory + test_record_stream (due to 'NoneType' object has no attribute 'cudaEventCreateWithFlags')  
 test_streams (due to 'NoneType' object has no attribute 'cudaStreamQuery')  
 test_nvtx (due to "undefined symbol: nvtxMarkA")  
 test_bincount_cuda (due to hipErrorInvalidValue)  
+test_trtrs + test_symeig + test_pinverse + test_matrix_rank + 2 test_gesv\* + test_det_logdet_slogdet + 12 test_(Float|Double)Tensor_svd\* + 8 test_(Float|Double)Tensor_qr\* + 2 test_(Float|Double)Tensor_geqrf + 2 test_(Float|Double)Tensor_eig_with_eigvec (due to no MAGMA library detected)  
 
 Skip due to hang:  
 2 test_FloatTensor_mean\*dim (Native elementwise_kernel with div_constant_impl<float>)  
