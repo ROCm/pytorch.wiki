@@ -128,3 +128,20 @@ Skip due to hang:
 8 test_\*Tensor_mul\* (Native elementwise_kernel with mul_kernel_impl; float, double, int and long tensor tests pass for these)  
 8 test_\*Tensor_put_ + test_broadcast (TensorPutOp bug)  
 8 test_\*Tensor_take + 3 test_advancedindex\* + test_index + test_multinomial (TensorTakeOp bug)  
+
+Skip due to undefined symbol (float2half and half2float):
+```
+3 test_HalfTensor_addbmm*
+3 test_HalfTensor_addmm*
+6 test_HalfTensor_addmv*
+3 test_HalfTensor_addr
+3 test_HalfTensor_baddbmm
+4 test_HalfTesnor_cum<prod|sum>
+3 test_HalfTensor_dist*
+10 test_HalfTensor_pow*
+1 test_halfTensor_max
+1 test_halftensor_min
+4 test_HalfTensor_norm*
+6 test_HalfTensor_renorm*
+1 test_tiny_half_norm_
+```
