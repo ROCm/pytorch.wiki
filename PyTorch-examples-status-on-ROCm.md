@@ -7,8 +7,10 @@
 ## imagenet
 
 ## mnist
+trains and converges to 98% accuracy
 
 ## mnist_hogwild
+trains and converges to 99% accuracy
 
 ## regression
 
