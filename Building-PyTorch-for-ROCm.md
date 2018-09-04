@@ -31,7 +31,8 @@ Note: This will mount your host home directory on `/data` in the container.
 
 7) **Build and install pytorch:**<br>
    `USE_ROCM=1 MAX_JOBS=4 python3 setup.py install --user`<br>
-    Use`MAX_JOBS=n` to limit peak memory usage.  If building fails try falling back to fewer jobs.
+    Use`MAX_JOBS=n` to limit peak memory usage.  If building fails try falling back to fewer jobs. 4 jobs assume available 
+    main memory of 16 GB or larger.
 
 8) **Commit the container to preserve the pytorch install (from the host):**<br>
    `sudo docker commit <container_id> -m 'pytorch installed'`<br>
