@@ -1,4 +1,4 @@
-Welcome to the PyTorch wiki for the ROCm software platform!
+Welcome to the PyTorch wiki on the Radeon Open Compute (ROCm) software platform!
 
 To learn more about ROCm and see installation instructions as well as supported hardware, please visit [the ROCm home](https://rocm.github.io/).
 
