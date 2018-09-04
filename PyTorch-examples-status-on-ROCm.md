@@ -1,25 +1,25 @@
 [PyTorch examples](https://github.com/pytorch/examples) is a collection of example workloads. We will track their status on the ROCm platform here.
 
-# dcgan
+## dcgan
 
-# fast_neural_style
+## fast_neural_style
 
-# imagenet
+## imagenet
 
-# mnist
+## mnist
 
-# mnist_hogwild
+## mnist_hogwild
 
-# regression
+## regression
 
-# reinforcement_learning
+## reinforcement_learning
 
-# snli
+## snli
 
-# super_resolution
+## super_resolution
 
-# time_sequence_prediction
+## time_sequence_prediction
 
-# vae
+## vae
 
-# world_language_model
+## world_language_model
