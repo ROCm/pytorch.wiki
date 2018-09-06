@@ -28,6 +28,7 @@ Note: This will mount your host home directory on `/data` in the container.
 6) **Run "hipify" to prepare source code (in the container)**:<br>
    `cd /data/pytorch/`<br>
    `python3 tools/amd_build/build_pytorch_amd.py`<br>
+   `python3 tools/amd_build/build_caffe2_amd.py`<br>
 
 7) **Build and install pytorch:**<br>
    `USE_ROCM=1 MAX_JOBS=4 python3 setup.py install --user`<br>
