@@ -12,15 +12,15 @@ _Legend::: N: Unittest group name, T: Total tests, F: Failed, E: Errors, S: Skip
     test_distributions	176     0       36      0       0       140     80%
     test_indexing		46	0	0	0	0	46	100%
     test_jit		1198	0	0	50	3	1145	96%
-    test_legacy_nn		416	0	0	76	0	340	82%
+    test_legacy_nn		416	0	0	13	0	403	97%
     test_multiprocessing	        						Not enabled yet
     test_nccl			        					Not enabled yet
-    test_nn			1221	0	0	403	2	816	67%
+    test_nn			1221	0	0	272	2	947	78%
     test_optim		34	0	0	2	0	32	94%
     test_sparse		594	0	0	193	0	401	68%
     test_torch		384	0	0	37	0	347	90%
     test_utils									Not enabled yet
-    TOTAL			6998					5624	80%
+    TOTAL			6998					5818	83%
 
 ### Details of failing unit tests:  
 * **test_autograd**  
