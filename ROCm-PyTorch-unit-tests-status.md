@@ -9,7 +9,7 @@ _Legend::: N: Unittest group name, T: Total tests, F: Failed, E: Errors, S: Skip
     test_cuda		2036	0	0	554	0	0	1482	73%
     test_dataloader		44	0	0	0	2	0	42	100%
     test_distributed									Not enabled yet
-    test_distributions	176     0       0       36      0	0       140     80%
+    test_distributions	176     0       0       3       0	0       173     98%
     test_indexing		46	0	0	0	0	0	46	100%
     test_jit		1198	0	0	36	14	3	1145	97%
     test_legacy_nn		416	0	0	13	0	0	403	97%
@@ -20,7 +20,7 @@ _Legend::: N: Unittest group name, T: Total tests, F: Failed, E: Errors, S: Skip
     test_sparse		594	0	0	175	18	0	401	70%
     test_torch		384	0	0	37	0	0	347	90%
     test_utils										Not enabled yet
-    TOTAL			6998				136	5	5881	86%
+    TOTAL			6998				136	5	5914	86%
 
 ### Details of failing unit tests:  
 * **test_autograd**  
