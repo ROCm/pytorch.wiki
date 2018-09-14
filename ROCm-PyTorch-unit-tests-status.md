@@ -3,7 +3,7 @@
 _Legend::: N: Unittest group name, T: Total tests, F: Failed, E: Errors, S: Skipped, EF: Expected Failures, P: Passed, PR: Pass rate, CM: Comments/Modifications_  
 
     N			T	F	E	S	EF	P	PR	CM
-    test_autograd		849	0	0	16	0	833	98%
+    test_autograd		849	0	0	9	0	840	99%
     test_c10d									Not enabled yet (ready for testing?)   
     test_cpp_extensions								Not enabled yet
     test_cuda		2036	0	0	554	0	1482	73%
@@ -20,7 +20,7 @@ _Legend::: N: Unittest group name, T: Total tests, F: Failed, E: Errors, S: Skip
     test_sparse		594	0	0	193	0	401	68%
     test_torch		384	0	0	37	0	347	90%
     test_utils									Not enabled yet
-    TOTAL			6998					5874	84%
+    TOTAL			6998					5881	84%
 
 ### Details of failing unit tests:  
 * **test_autograd**  
@@ -32,12 +32,6 @@ test_set_requires_grad_only_for_floats_cuda
 Skip due to undefined symbol hiprngMakeMTGP32Constants:  
 test_rnn_backward_to_input_but_not_parameters_cuda  
 test_requires_grad_factory (failed in CI)  
-
-Skip due to 'LAPACK not found' error (Failed in CI):  
-test_pinverse  
-test_symeig_no_eigenvectors  
-gesv_batched*  
-test_potrf  
 
 Skip due to 'Memory access fault' (Failed in CI):  
 test_inputbuffer_add_multigpu  
