@@ -41,7 +41,7 @@ test_unused_output_gpu
 
 * **test_dataloader**  
 
-Skip due to hang:  
+Skip due to hang:  ****************
 test_manager_unclean_exit (due to leaked semaphores (?)) (JMD: according to comments, seems to be python 2.7 issue)  
 
 
@@ -146,3 +146,30 @@ Skip due to undefined symbol (float2half and half2float):
 6 test_HalfTensor_renorm*
 1 test_tiny_half_norm_
 ```
+
+
+* **test_sparse** 
+
+Total 205 tests skipped as of commit 9853dbc7  
+Total 98 tests passing out of the above with latest HIP (1.5.18354)  
+Total 107 tests still failing:  
+	* 34 of the remaining 107 tests due to atomicAdd (called from indexAddSmallIndex/indexAddLargeIndex) issue for double. Will need ROCm 1.9 to get fixed.        
+	* 3 tests hang (test_topk_noncontiguous_gpu, test_log1p (2 versions))  
+	* 16 tests skipped due to being CPU-only tests  
+	* 12 tests skipped due to being GPU-only tests  
+	* 5 tests failing due to hipErrorInvalidValue due to "hipMemsetAsync (0, 0, 0, stream:<null>)" call  
+	* 18 tests skipped due to "numpy not found"  
+	* 6 tests skipped due to "Scipy not found"  
+	* 2 tests failed due to "cublas runtime error : an invalid numeric value was used"  
+	* 6 tests skipped due to "not implemented yet"  
+	* 1 test skipped due to "Testing torch.load on CPU-only machine"  
+	* 1 test skipped due to "spawn start method is not supported in Python 2, but we need it for for testing failure case for CPU RNG on Windows"  
+	* 1 test seg faulted  
+	* 1 test skipped due to "flush_denormal not supported"  
+	* 1 test skipped due to "librosa not found"  
+
+Total 23 out of 24 (18 numpy + 6 scipy) tests passed when run in a build which had scipy and numpy installed. Failing test: test_norm_cuda with assertion error:  File "/home/rocm-user/pytorch__ROCM__master__4/test/test_torch.py", line 852, in _test_norm  
+    self.assertTrue(np.allclose(res, expected), "dim reduction failed for {}-norm".format(p))  
+AssertionError: dim reduction failed for inf-norm  
+
+
