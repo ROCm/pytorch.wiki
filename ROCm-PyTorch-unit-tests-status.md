@@ -3,24 +3,23 @@
 _Legend::: N: Unittest group name, T: Total tests, F: Failed, E: Errors, S: Skipped (ROCm only), SG: Skipped on GPUs, EF: Expected Failures, P: Passed, PR: Pass rate [P*100/(T-EF-SG)], CM: Comments/Modifications_  
 
     N			T	F	E	S	SG	EF	P	PR	CM
-    test_autograd		849	0	0	11	0	0	838	99%
+    test_autograd		868	0	0	10	0	0	858	99%
     test_c10d										Not enabled yet (ready for testing?)   
     test_cpp_extensions									Not enabled yet
-    test_cuda		2036	0	0	394	0	0	1642	81%
-    test_dataloader		44	0	0	0	2	0	42	100%
+    test_cuda		2037	0	0	386	0	0	1651	81%
+    test_dataloader		44	0	0	1	2	0	41	100%
     test_distributed									Not enabled yet
-    test_distributions	176     0       0       3       0	0       173     98%
+    test_distributions	190     0       0       4       0	0       186     98%
     test_indexing		46	0	0	0	0	0	46	100%
-    test_jit		1198	0	0	36	14	3	1145	97%
-    test_legacy_nn		416	0	0	13	0	0	403	97%
+    test_jit		1248	0	0	36	14	3	1195	97%
     test_multiprocessing	        							Not enabled yet
     test_nccl			        						Not enabled yet
-    test_nn			1222	0	0	102	114	2	1004	90%
+    test_nn			1222	0	0	103	114	2	1003	91%
     test_optim		34	0	0	2	0	0	32	94%
-    test_sparse		594	0	0	175	18	0	401	70%
-    test_torch		384	0	0	33	0	0	351	91%
+    test_sparse		599	0	0	175	18	0	406	70%
+    test_torch		389	0	0	32	0	0	357	92%
     test_utils										Not enabled yet
-    TOTAL			6999				148	5	6069	89%
+    TOTAL			6677				148	5	5775	89%
 
 ### Details of failing unit tests:  
 * **test_autograd**  
