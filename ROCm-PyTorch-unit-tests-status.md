@@ -6,7 +6,7 @@ _Legend::: N: Unittest group name, T: Total tests, F: Failed, E: Errors, S: Skip
     test_autograd		868	0	0	10	0	0	858	99%
     test_c10d										Not enabled yet (ready for testing?)   
     test_cpp_extensions									Not enabled yet
-    test_cuda		2037	0	0	386	0	0	1651	81%
+    test_cuda		2047	0	0	343	0	0	1704	83%
     test_dataloader		44	0	0	1	2	0	41	100%
     test_distributed									Not enabled yet
     test_distributions	190     0       0       4       0	0       186     98%
@@ -19,7 +19,7 @@ _Legend::: N: Unittest group name, T: Total tests, F: Failed, E: Errors, S: Skip
     test_sparse		599	0	0	175	18	0	406	70%
     test_torch		389	0	0	32	0	0	357	92%
     test_utils		19	0       0        1      1       1       16      94%
-    TOTAL			6696				149	6	5791	89%
+    TOTAL			6706				149	6	5844	89%
 
 ### Details of failing unit tests:  
 * **test_autograd**  
