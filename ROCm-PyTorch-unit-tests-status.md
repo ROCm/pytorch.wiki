@@ -19,7 +19,7 @@ _Legend::: N: Unittest group name, T: Total tests, F: Failed, E: Errors, S: Skip
     test_sparse		599	0	0	175	18	0	406	70%
     test_torch		389	0	0	32	0	0	357	92%
     test_utils		19	0       0        1      1       1       16      94%
-    TOTAL			6677				148	5	5775	89%
+    TOTAL			6696				149	6	5791	89%
 
 ### Details of failing unit tests:  
 * **test_autograd**  
