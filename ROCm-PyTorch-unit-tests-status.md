@@ -131,18 +131,10 @@ Skip due to hang:
 
 Skip due to undefined symbol (float2half and half2float):
 ```
-3 test_HalfTensor_addbmm*
-3 test_HalfTensor_addmm*
 6 test_HalfTensor_addmv*
-3 test_HalfTensor_addr
-3 test_HalfTensor_baddbmm
-4 test_HalfTesnor_cum<prod|sum>
-3 test_HalfTensor_dist*
-10 test_HalfTensor_pow*
+2 test_HalfTensor_baddbmm
 1 test_halfTensor_max
 1 test_halftensor_min
-4 test_HalfTensor_norm*
-6 test_HalfTensor_renorm*
 1 test_tiny_half_norm_
 ```
 
