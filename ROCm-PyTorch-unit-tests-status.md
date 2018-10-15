@@ -141,9 +141,9 @@ Skip due to undefined symbol (float2half and half2float):
 
 * **test_sparse** 
 
-Total 205 tests skipped as of commit 9853dbc7  
-Total 98 tests passing out of the above with latest HIP (1.5.18354)  
-Total 107 tests still failing:  
+Total 158 tests skipped as of commit 2834bc1  
+Total 66 tests passing out of the above with white rabbit
+Total 92 tests still failing:  
 	* 34 of the remaining 107 tests due to atomicAdd (called from indexAddSmallIndex/indexAddLargeIndex) issue for double. Will need ROCm 1.9 to get fixed.        
 	* 3 tests hang (test_topk_noncontiguous_gpu, test_log1p (2 versions))  
 	* 16 tests skipped due to being CPU-only tests  
