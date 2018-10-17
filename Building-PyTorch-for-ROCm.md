@@ -6,8 +6,8 @@ or<br>
 `sudo apt-get update`<br>
 `sudo apt-get upgrade`<br>
 
-2) **Download and extract pytorch dockerfile:**<br>
-[Pytorch_Docker.tgz](Pytorch_Docker.tgz)
+2) **Download pytorch dockerfile:**<br>
+[Dockerfile](Dockerfile)
 
 3) **Build docker image:**<br>
 `cd pytorch_docker`<br>
