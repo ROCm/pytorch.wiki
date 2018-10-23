@@ -141,16 +141,14 @@ Skip due to undefined symbol (float2half and half2float):
 
 * **test_sparse** 
 
-Total 158 tests skipped as of commit 2834bc1  
-Total 66 tests passing out of the above with white rabbit
-Total 92 tests still failing:  
-	* 34 of the remaining 107 tests due to atomicAdd (called from indexAddSmallIndex/indexAddLargeIndex) issue for double. Will need ROCm 1.9 to get fixed.        
-	* 3 tests hang (test_topk_noncontiguous_gpu, test_log1p (2 versions))  
-	* 16 tests skipped due to being CPU-only tests  
+Total 135/614 tests skipped as of commit f5271aa
+Total 42 tests passing out of the above with white rabbit
+Total 93 tests still failing:  
+	* 31 tests due to atomicAdd (called from indexAddSmallIndex/indexAddLargeIndex) issue for double. Will need ROCm 1.9 to get fixed.        
+	* 2 tests hang (test_log1p (2 versions))  
+	* 18 tests skipped due to being CPU-only tests  
 	* 12 tests skipped due to being GPU-only tests  
-	* 5 tests failing due to hipErrorInvalidValue due to "hipMemsetAsync (0, 0, 0, stream:<null>)" call  
-	* 18 tests skipped due to "numpy not found"  
-	* 6 tests skipped due to "Scipy not found"  
+	* 9 tests failing due to hipErrorInvalidValue due to "hipMemsetAsync (0, 0, 0, stream:<null>)" call  
 	* 2 tests failed due to "cublas runtime error : an invalid numeric value was used"  
 	* 6 tests skipped due to "not implemented yet"  
 	* 1 test skipped due to "Testing torch.load on CPU-only machine"  
@@ -158,9 +156,7 @@ Total 92 tests still failing:
 	* 1 test seg faulted  
 	* 1 test skipped due to "flush_denormal not supported"  
 	* 1 test skipped due to "librosa not found"  
-
-Total 23 out of 24 (18 numpy + 6 scipy) tests passed when run in a build which had scipy and numpy installed. Failing test: test_norm_cuda with assertion error:  File "/home/rocm-user/pytorch__ROCM__master__4/test/test_torch.py", line 852, in _test_norm  
-    self.assertTrue(np.allclose(res, expected), "dim reduction failed for {}-norm".format(p))  
-AssertionError: dim reduction failed for inf-norm  
+        * 1 test (test_norm_cuda) failed with "RuntimeError: No CUDA implementation of 'gesdd'"  
+        * 1 test (test_dim_function_empty) failed with "RuntimeError: invalid argument 2: out of range"  
 
 
