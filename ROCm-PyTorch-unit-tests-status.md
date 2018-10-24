@@ -1,25 +1,25 @@
 ### Summary of unit tests:
 
-_Legend::: N: Unittest group name, T: Total tests, F: Failed, E: Errors, S: Skipped (ROCm only), SG: Skipped on GPUs, EF: Expected Failures, P: Passed, PR: Pass rate [P*100/(T-EF-SG)], CM: Comments/Modifications_  
+_Legend::: N: Unittest group name, T: Total tests, F: Failed, E: Errors, S: Skipped (ROCm only), SO: Skipped due to other reasons, EF: Expected Failures, P: Passed, PR: Pass rate [P*100/(T-SO-EF)], CM: Comments/Modifications_  
 
-    N			T	F	E	S	SG	EF	P	PR	CM
-    test_autograd		870	0	0	11	0	0	859	99%
+    N			T	F	E	S	SO	EF	P	PR	CM
+    test_autograd		874	0	0	12	1	0	861	99%
     test_c10d										Not enabled yet (ready for testing?)   
     test_cpp_extensions									Not enabled yet
-    test_cuda		2047	0	0	263	0	0	1784	87%
-    test_dataloader		44	0	0	1	2	0	41	100%
+    test_cuda		2049	0	0	72	176	0	1801	96%
+    test_dataloader		45	0	0	6	3	0	36	86%
     test_distributed									Not enabled yet
     test_distributions	190     0       0       4       0	0       186     98%
     test_indexing		46	0	0	0	0	0	46	100%
-    test_jit		1254	0	0	37	14	2	1201	97%
+    test_jit		1276	0	0	34	17	2	1223	97%
     test_multiprocessing	        							Not enabled yet
     test_nccl			        						Not enabled yet
-    test_nn			1224	0	0	40	114	2	1068	96%
+    test_nn			1233	0	0	45	83	2	1103	96%
     test_optim		34	0	0	2	0	0	32	94%
-    test_sparse		611	0	0	140	18	0	453	76%
-    test_torch		389	0	0	20	0	0	369	95%
-    test_utils		19	0       0        1      1       1       16      94%
-    TOTAL			6728				149	5	6055	92%
+    test_sparse		614	0	0	93	42	0	479	84%
+    test_torch		392	0	0	9	12	0	371	98%
+    test_utils		14	0       0	1	2	0	11	92%
+    TOTAL			6767			278	336	4	6149	96%
 
 ### Details of failing unit tests:  
 * **test_autograd**  
@@ -141,16 +141,14 @@ Skip due to undefined symbol (float2half and half2float):
 
 * **test_sparse** 
 
-Total 158 tests skipped as of commit 2834bc1  
-Total 66 tests passing out of the above with white rabbit
-Total 92 tests still failing:  
-	* 34 of the remaining 107 tests due to atomicAdd (called from indexAddSmallIndex/indexAddLargeIndex) issue for double. Will need ROCm 1.9 to get fixed.        
-	* 3 tests hang (test_topk_noncontiguous_gpu, test_log1p (2 versions))  
-	* 16 tests skipped due to being CPU-only tests  
+Total 135/614 tests skipped as of commit f5271aa
+Total 42 tests passing out of the above with white rabbit
+Total 93 tests still failing:  
+	* 31 tests due to atomicAdd (called from indexAddSmallIndex/indexAddLargeIndex) issue for double. Will need ROCm 1.9 to get fixed.        
+	* 2 tests hang (test_log1p (2 versions))  
+	* 18 tests skipped due to being CPU-only tests  
 	* 12 tests skipped due to being GPU-only tests  
-	* 5 tests failing due to hipErrorInvalidValue due to "hipMemsetAsync (0, 0, 0, stream:<null>)" call  
-	* 18 tests skipped due to "numpy not found"  
-	* 6 tests skipped due to "Scipy not found"  
+	* 9 tests failing due to hipErrorInvalidValue due to "hipMemsetAsync (0, 0, 0, stream:<null>)" call  
 	* 2 tests failed due to "cublas runtime error : an invalid numeric value was used"  
 	* 6 tests skipped due to "not implemented yet"  
 	* 1 test skipped due to "Testing torch.load on CPU-only machine"  
@@ -158,9 +156,7 @@ Total 92 tests still failing:
 	* 1 test seg faulted  
 	* 1 test skipped due to "flush_denormal not supported"  
 	* 1 test skipped due to "librosa not found"  
-
-Total 23 out of 24 (18 numpy + 6 scipy) tests passed when run in a build which had scipy and numpy installed. Failing test: test_norm_cuda with assertion error:  File "/home/rocm-user/pytorch__ROCM__master__4/test/test_torch.py", line 852, in _test_norm  
-    self.assertTrue(np.allclose(res, expected), "dim reduction failed for {}-norm".format(p))  
-AssertionError: dim reduction failed for inf-norm  
+        * 1 test (test_norm_cuda) failed with "RuntimeError: No CUDA implementation of 'gesdd'"  
+        * 1 test (test_dim_function_empty) failed with "RuntimeError: invalid argument 2: out of range"  
 
 
