@@ -42,6 +42,7 @@ RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-ins
   miopen-hip \
   miopengemm \
   python-dev \
+  python-future \
   python-yaml \
   python-pip \
   vim \
@@ -123,6 +124,9 @@ RUN \
 
 RUN \
   pip install enum34
+
+RUN \
+  pip install hypothesis
 
 RUN \
   update-alternatives --install /usr/bin/gcc gcc /usr/bin/clang-7 50 && \
