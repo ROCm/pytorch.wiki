@@ -35,7 +35,15 @@ Note: This will mount your host home directory on `/data` in the container.
     Use`MAX_JOBS=n` to limit peak memory usage.  If building fails try falling back to fewer jobs. 4 jobs assume available 
     main memory of 16 GB or larger.
 
-8) **Commit the container to preserve the pytorch install (from the host):**<br>
+8) **Confirm working installation:**<br>
+   `PYTORCH_TEST_WITH_ROCM=1 python test/run_test.py --verbose`<br>
+   No tests will fail if the compilation and installation is correct.
+
+9) **Install torchvision:**<br>
+    `pip install torchvision`<br>
+    This step is optional but most PyTorch scripts will use torchvision to load models. E.g., running the pytorch examples requires torchvision.
+
+10) **Commit the container to preserve the pytorch install (from the host):**<br>
    `sudo docker commit <container_id> -m 'pytorch installed'`<br>
 
 
