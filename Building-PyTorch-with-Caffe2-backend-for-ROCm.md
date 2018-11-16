@@ -19,7 +19,7 @@ Once the machine is ready with ROCm stack, there are two ways to use caffe2
 
 ## Launch docker container with caffe2 pre-installed
 ```
-docker run -it --network=host --device=/dev/kfd --device=/dev/dri --group-add video rocm/caffe2:wrabbit-v1
+docker run -it --network=host --device=/dev/kfd --device=/dev/dri --group-add video rocm/caffe2:230-wrabbit-v2
 ```
 
 To run benchmarks, skip directly to benchmarks section of the document.
@@ -27,7 +27,7 @@ To run benchmarks, skip directly to benchmarks section of the document.
 ## Build Caffe2 from source
 ### Pull the docker image
 ```
-docker pull rocm/caffe2:unbuilt-wrabbit-v1
+docker pull rocm/caffe2:unbuilt-230-wrabbit-v2
 ```
 This docker image has all the dependencies for caffe2 pre-installed.
 
@@ -48,7 +48,7 @@ cd pytorch
 
 ### Launch the docker container
 ```	
-docker run -it --network=host --device=/dev/kfd --device=/dev/dri --group-add video -v $PWD:/pytorch rocm/caffe2:unbuilt-wrabbit-v1
+docker run -it --network=host --device=/dev/kfd --device=/dev/dri --group-add video -v $PWD:/pytorch rocm/caffe2:unbuilt-230-wrabbit-v2
 ``` 
 Navigate to pytorch directory `cd /pytorch` inside the container.
 
@@ -56,7 +56,7 @@ Navigate to pytorch directory `cd /pytorch` inside the container.
 
 * Run the command  
 
-	`.jenkins/caffe2/amd/build_amd.sh`
+	`.jenkins/caffe2/build.sh`
 
 	
 * Test the rocm-caffe2 Installation 
