@@ -1,5 +1,7 @@
 This is a quick guide to setup PyTorch with ROCm support inside a docker container.  Assumes a .deb based system. See [ROCm install](https://rocm.github.io/ROCmInstall.html) for supported operating systems and general information on the ROCm software stack.
 
+A ROCm install version 1.9.2 is required currently.
+
 1) **Install or update rocm-dev on the host system:**<br>
 `sudo apt-get install rocm-dev`<br>
 or<br>
@@ -31,6 +33,9 @@ Note: This will mount your host home directory on `/data` in the container.
    `python tools/amd_build/build_caffe2_amd.py`<br>
 
 7) **Build and install pytorch:**<br>
+   Unless you are running a gfx900/Vega10-type GPU (MI25, Vega56, Vega64,...), explicitly export the GPU architecture to build for, e.g.:<br>
+   `export HCC_AMDGPU_TARGET=gfx906`<br>
+   then<br>
    `USE_ROCM=1 MAX_JOBS=4 python setup.py install --user`<br>
     Use`MAX_JOBS=n` to limit peak memory usage.  If building fails try falling back to fewer jobs. 4 jobs assume available 
     main memory of 16 GB or larger.
