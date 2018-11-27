@@ -1,3 +1,5 @@
+### General remarks
+
 This is a quick guide to setup PyTorch with ROCm support inside a docker container.  Assumes a .deb based system. See [ROCm install](https://rocm.github.io/ROCmInstall.html) for supported operating systems and general information on the ROCm software stack.
 
 A ROCm install version 1.9.2 is required currently.
@@ -7,6 +9,83 @@ A ROCm install version 1.9.2 is required currently.
 or<br>
 `sudo apt-get update`<br>
 `sudo apt-get upgrade`<br>
+
+### Recommended: Install using published PyTorch ROCm docker image
+_TBD_
+
+1) **Obtain docker image:**<br>
+
+2) **Clone PyTorch repository on the host:**<br>
+ `git clone https://github.com/pytorch/pytorch.git`<br>
+ `cd pytorch`<br>
+ `git submodule init`<br>
+ `git submodule update`<br>
+
+3) **Start a docker container using the downloaded image:**<br>
+`sudo docker run -it -v $HOME:/data --privileged --rm --device=/dev/kfd --device=/dev/dri --group-add video`<br>
+Note: This will mount your host home directory on `/data` in the container.
+
+4) **Change to previous PyTorch checkout from within the running docker:**<br>
+`cd /data/pytorch` (assuming the clone in 2) was done to `$HOME/pytorch` on the host)
+
+5) **Build PyTorch for ROCm:**<br>
+Unless you are running a gfx900/Vega10-type GPU (MI25, Vega56, Vega64,...), explicitly export the GPU architecture to build for, e.g.:<br>
+   `export HCC_AMDGPU_TARGET=gfx906`<br>
+   then<br>
+  `.jenkins/pytorch/build.sh`<br>
+  This will first hipify the PyTorch sources and then compile using 4 concurrent jobs, needing 16 GB of RAM to be available to the docker image.
+
+6) **Confirm working installation:**<br>
+   `PYTORCH_TEST_WITH_ROCM=1 python test/run_test.py --verbose`<br>
+   No tests will fail if the compilation and installation is correct.
+
+7) **Install torchvision:**<br>
+    `pip install torchvision`<br>
+    This step is optional but most PyTorch scripts will use torchvision to load models. E.g., running the pytorch examples requires torchvision.
+
+8) **Commit the container to preserve the pytorch install (from the host):**<br>
+   `sudo docker commit <container_id> -m 'pytorch installed'`<br>
+
+### Option 2: Install using PyTorch upstream docker file
+
+2) **Clone PyTorch repository on the host:**<br>
+ `git clone https://github.com/pytorch/pytorch.git`<br>
+ `cd pytorch`<br>
+ `git submodule init`<br>
+ `git submodule update`<br>
+
+3) **Build PyTorch docker image:**<br>
+`cd pytorch/docker/caffe2/jenkins`<br>
+`./build.sh py2-clang7-rocmdeb-ubuntu16.04`<br>
+This should complete with a message "Successfully built <image_id>"<br>
+Note here that other software versions may be chosen, such setups are currently not tested though!
+
+4) **Start a docker container using the new image:**<br>
+`sudo docker run -it -v $HOME:/data --privileged --rm --device=/dev/kfd --device=/dev/dri --group-add video`<br>
+Note: This will mount your host home directory on `/data` in the container.
+
+5) **Change to previous PyTorch checkout from within the running docker:**<br>
+`cd /data/pytorch` (assuming the clone in 2) was done to `$HOME/pytorch` on the host)
+
+6) **Build PyTorch for ROCm:**<br>
+Unless you are running a gfx900/Vega10-type GPU (MI25, Vega56, Vega64,...), explicitly export the GPU architecture to build for, e.g.:<br>
+   `export HCC_AMDGPU_TARGET=gfx906`<br>
+   then<br>
+  `.jenkins/pytorch/build.sh`<br>
+  This will first hipify the PyTorch sources and then compile using 4 concurrent jobs, needing 16 GB of RAM to be available to the docker image.
+
+7) **Confirm working installation:**<br>
+   `PYTORCH_TEST_WITH_ROCM=1 python test/run_test.py --verbose`<br>
+   No tests will fail if the compilation and installation is correct.
+
+8) **Install torchvision:**<br>
+    `pip install torchvision`<br>
+    This step is optional but most PyTorch scripts will use torchvision to load models. E.g., running the pytorch examples requires torchvision.
+
+9) **Commit the container to preserve the pytorch install (from the host):**<br>
+   `sudo docker commit <container_id> -m 'pytorch installed'`<br>
+
+### Option 3: Install using minimal ROCm docker file
 
 2) **Download pytorch dockerfile:**<br>
 [Dockerfile](Dockerfile)
@@ -51,4 +130,15 @@ Note: This will mount your host home directory on `/data` in the container.
 10) **Commit the container to preserve the pytorch install (from the host):**<br>
    `sudo docker commit <container_id> -m 'pytorch installed'`<br>
 
+### Try PyTorch examples
+1) **Clone the PyTorch examples repository:**<br>
+   `git clone https://github.com/pytorch/examples.git`
 
+2) **Run individual example: MNIST**<br>
+   `cd examples/mnist`<br>
+   Follow instructions in `README.md`, in this case:<br>
+   `pip install -r requirements.txt`
+   `python main.py`
+3) **Run individual example: Try ImageNet training** <br>
+   `cd ../imagenet`<br>
+   Follow instructions in `README.md`.
