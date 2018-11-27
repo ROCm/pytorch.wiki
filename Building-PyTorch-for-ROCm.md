@@ -11,9 +11,9 @@ or<br>
 `sudo apt-get upgrade`<br>
 
 ### Recommended: Install using published PyTorch ROCm docker image
-_TBD_
 
 1) **Obtain docker image:**<br>
+`docker pull rocm/pytorch:rocm1.9.2`
 
 2) **Clone PyTorch repository on the host:**<br>
  `git clone https://github.com/pytorch/pytorch.git`<br>
@@ -22,7 +22,7 @@ _TBD_
  `git submodule update`<br>
 
 3) **Start a docker container using the downloaded image:**<br>
-`sudo docker run -it -v $HOME:/data --privileged --rm --device=/dev/kfd --device=/dev/dri --group-add video`<br>
+`sudo docker run -it -v $HOME:/data --privileged --rm --device=/dev/kfd --device=/dev/dri --group-add video rocm/pytorch:rocm1.9.2`<br>
 Note: This will mount your host home directory on `/data` in the container.
 
 4) **Change to previous PyTorch checkout from within the running docker:**<br>
@@ -61,7 +61,7 @@ This should complete with a message "Successfully built <image_id>"<br>
 Note here that other software versions may be chosen, such setups are currently not tested though!
 
 4) **Start a docker container using the new image:**<br>
-`sudo docker run -it -v $HOME:/data --privileged --rm --device=/dev/kfd --device=/dev/dri --group-add video`<br>
+`sudo docker run -it -v $HOME:/data --privileged --rm --device=/dev/kfd --device=/dev/dri --group-add video <image_id>`<br>
 Note: This will mount your host home directory on `/data` in the container.
 
 5) **Change to previous PyTorch checkout from within the running docker:**<br>
@@ -96,7 +96,7 @@ Unless you are running a gfx900/Vega10-type GPU (MI25, Vega56, Vega64,...), expl
 This should complete with a message "Successfully built <image_id>"
 
 4) **Start a docker container using the new image**:<br>
-`sudo docker run -it -v $HOME:/data --privileged --rm --device=/dev/kfd --device=/dev/dri --group-add video`<br>
+`sudo docker run -it -v $HOME:/data --privileged --rm --device=/dev/kfd --device=/dev/dri --group-add video <image_id>`<br>
 Note: This will mount your host home directory on `/data` in the container.
 
 5) **Clone pytorch master (on to the host)**:<br>
