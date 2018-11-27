@@ -16,6 +16,7 @@ or<br>
 `docker pull rocm/pytorch:rocm1.9.2`
 
 2) **Clone PyTorch repository on the host:**<br>
+ `cd ~`<br>
  `git clone https://github.com/pytorch/pytorch.git`<br>
  `cd pytorch`<br>
  `git submodule init`<br>
@@ -26,7 +27,7 @@ or<br>
 Note: This will mount your host home directory on `/data` in the container.
 
 4) **Change to previous PyTorch checkout from within the running docker:**<br>
-`cd /data/pytorch` (assuming the clone in 2) was done to `$HOME/pytorch` on the host)
+`cd /data/pytorch`
 
 5) **Build PyTorch for ROCm:**<br>
 Unless you are running a gfx900/Vega10-type GPU (MI25, Vega56, Vega64,...), explicitly export the GPU architecture to build for, e.g.:<br>
@@ -49,6 +50,7 @@ Unless you are running a gfx900/Vega10-type GPU (MI25, Vega56, Vega64,...), expl
 ### Option 2: Install using PyTorch upstream docker file
 
 2) **Clone PyTorch repository on the host:**<br>
+ `cd ~`<br>
  `git clone https://github.com/pytorch/pytorch.git`<br>
  `cd pytorch`<br>
  `git submodule init`<br>
@@ -65,7 +67,7 @@ Note here that other software versions may be chosen, such setups are currently 
 Note: This will mount your host home directory on `/data` in the container.
 
 5) **Change to previous PyTorch checkout from within the running docker:**<br>
-`cd /data/pytorch` (assuming the clone in 2) was done to `$HOME/pytorch` on the host)
+`cd /data/pytorch`
 
 6) **Build PyTorch for ROCm:**<br>
 Unless you are running a gfx900/Vega10-type GPU (MI25, Vega56, Vega64,...), explicitly export the GPU architecture to build for, e.g.:<br>
