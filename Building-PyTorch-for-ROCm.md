@@ -12,39 +12,39 @@ or<br>
 
 ### Recommended: Install using published PyTorch ROCm docker image
 
-1) **Obtain docker image:**<br>
+2) **Obtain docker image:**<br>
 `docker pull rocm/pytorch:rocm1.9.2`
 
-2) **Clone PyTorch repository on the host:**<br>
+3) **Clone PyTorch repository on the host:**<br>
  `cd ~`<br>
  `git clone https://github.com/pytorch/pytorch.git`<br>
  `cd pytorch`<br>
  `git submodule init`<br>
  `git submodule update`<br>
 
-3) **Start a docker container using the downloaded image:**<br>
+4) **Start a docker container using the downloaded image:**<br>
 `sudo docker run -it -v $HOME:/data --privileged --rm --device=/dev/kfd --device=/dev/dri --group-add video rocm/pytorch:rocm1.9.2`<br>
 Note: This will mount your host home directory on `/data` in the container.
 
-4) **Change to previous PyTorch checkout from within the running docker:**<br>
+5) **Change to previous PyTorch checkout from within the running docker:**<br>
 `cd /data/pytorch`
 
-5) **Build PyTorch for ROCm:**<br>
+6) **Build PyTorch for ROCm:**<br>
 Unless you are running a gfx900/Vega10-type GPU (MI25, Vega56, Vega64,...), explicitly export the GPU architecture to build for, e.g.:<br>
    `export HCC_AMDGPU_TARGET=gfx906`<br>
    then<br>
   `.jenkins/pytorch/build.sh`<br>
   This will first hipify the PyTorch sources and then compile using 4 concurrent jobs, needing 16 GB of RAM to be available to the docker image.
 
-6) **Confirm working installation:**<br>
+7) **Confirm working installation:**<br>
    `PYTORCH_TEST_WITH_ROCM=1 python test/run_test.py --verbose`<br>
    No tests will fail if the compilation and installation is correct.
 
-7) **Install torchvision:**<br>
+8) **Install torchvision:**<br>
     `pip install torchvision`<br>
     This step is optional but most PyTorch scripts will use torchvision to load models. E.g., running the pytorch examples requires torchvision.
 
-8) **Commit the container to preserve the pytorch install (from the host):**<br>
+9) **Commit the container to preserve the pytorch install (from the host):**<br>
    `sudo docker commit <container_id> -m 'pytorch installed'`<br>
 
 ### Option 2: Install using PyTorch upstream docker file
