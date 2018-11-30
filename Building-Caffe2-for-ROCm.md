@@ -37,7 +37,7 @@ If the test fails, make sure the following environment variables are set.
 `.jenkins/caffe2/test.sh`<br>
 
 ## Run benchmarks
-Caffe2 benchmarking script supports the following networks *MLP, AlexNet, OverFeat, VGGA, Inception*
+Caffe2 benchmarking script supports the following networks *MLP, AlexNet, OverFeat, VGGA, Inception, Resnet50*
 
 To run benchmarks for networks MLP, AlexNet, OverFeat, VGGA, Inception run the command from pytorch home directory replacing `<name_of_the_netwrok>` with one of the networks. 
 
