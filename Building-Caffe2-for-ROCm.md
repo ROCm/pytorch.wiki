@@ -45,3 +45,9 @@ To run benchmarks for networks MLP, AlexNet, OverFeat, VGGA, Inception run the c
 
 ## Running example scripts
 Please refer to the example scripts in `caffe2/python/examples`. It currently has `resnet50_trainer.py` which can run resnets, ResNeXt's with various layer, groups, depth configurations and `char_rnn.py` which uses RNNs to do character level prediction.  
+
+## Building own docker images
+After cloning the pytorch repository, you can build your own Caffe2 ROCm docker image. Navigate to pytorch repo and run<br>
+`cd docker/caffe2/jenkins`<br>
+`./build.sh py2-clang7-rocmdeb-ubuntu16.04`<br>
+This should complete with a message "Successfully built <image_id>" which can then be used to install Caffe2 as in Option 2 above.
