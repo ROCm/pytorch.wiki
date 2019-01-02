@@ -2,7 +2,7 @@
 The PyTorch port to ROCm is under active development especially in regards to performance. We are focussing our efforts on server-grade accelerators (MI25/MI60/...) but the following applies to all supported AMD hardware.
 
 ### Performance analysis
-We supply a small microbenchmarking script for PyTorch training on ROCm.
+We supply a small microbenchmarking script for PyTorch training on ROCm. To use, download [micro_benchmarking_pytorch.py](https://raw.githubusercontent.com/wiki/ROCmSoftwarePlatform/pytorch/micro_benchmarking_pytorch.py) and [fp16util.py](https://raw.githubusercontent.com/wiki/ROCmSoftwarePlatform/pytorch/fp16util.py).
 
 To execute:
 `python micro_benchmarking_pytorch.py --network <network name> [--batch-size <batch size> ] [--iterations <number of iterations>] [--fp16 <0 or 1> ]`
