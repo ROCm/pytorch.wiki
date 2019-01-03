@@ -1,18 +1,16 @@
 [PyTorch examples](https://github.com/pytorch/examples) is a collection of example workloads. We will track their status on the ROCm platform here.
 
 ## overall
-12 examples, 2 errors, 10 train w/o crash or hang (checking of results pending!)
-
-83% currently training
+As of ROCm 1.9.2, all examples work.
 
 ## dcgan
 works on imagenet data
 
 ## fast_neural_style
-**memory allocation error**
+requires `--ipc="host"`
 
 ## imagenet
-**fault in topk**
+trains
 
 ## mnist
 trains and converges to 98% accuracy
