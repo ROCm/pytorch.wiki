@@ -110,8 +110,7 @@ Note: This will mount your host home directory on `/data` in the container.
 
 6) **Run "hipify" to prepare source code (in the container)**:<br>
    `cd /data/pytorch/`<br>
-   `python tools/amd_build/build_pytorch_amd.py`<br>
-   `python tools/amd_build/build_caffe2_amd.py`<br>
+   `python tools/amd_build/build_amd.py`<br>
 
 7) **Build and install pytorch:**<br>
    Unless you are running a gfx900/Vega10-type GPU (MI25, Vega56, Vega64,...), explicitly export the GPU architecture to build for, e.g.:<br>
