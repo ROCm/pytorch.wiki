@@ -21,7 +21,7 @@ This will automatically download the image if it does not exist on the host. You
 `docker pull rocm/pytorch:rocm2.1`<br>
 `docker run -it --network=host --device=/dev/kfd --device=/dev/dri --group-add video -v $PWD:/pytorch rocm/pytorch:rocm2.1`<br>
 3) **Build Caffe2 from source**<br>
-`cd /pytorch`
+`cd /pytorch`<br>
 If running on gfx900/vega10-type GPU(MI25, Vega56, Vega64,...)<br>
 `.jenkins/caffe2/build.sh`<br>
 If running on gfx906/vega20-type GPU(MI50, MI60)<br>
@@ -33,7 +33,7 @@ To validate Caffe2 installation, run
 `cd ~ && python -c 'from caffe2.python import core' 2>/dev/null && echo "Success" || echo "Failure"`<br>
 
 2) **Running unit tests in Caffe2**<br>
-`cd /pytorch`
+`cd /pytorch`<br>
 `.jenkins/caffe2/test.sh`<br>
 
 ## Run benchmarks
