@@ -33,6 +33,7 @@ To validate Caffe2 installation, run
 `cd ~ && python -c 'from caffe2.python import core' 2>/dev/null && echo "Success" || echo "Failure"`<br>
 
 2) **Running unit tests in Caffe2**<br>
+`cd /pytorch`
 `.jenkins/caffe2/test.sh`<br>
 
 ## Run benchmarks
