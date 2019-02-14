@@ -2,7 +2,7 @@
 
 This is a quick guide to setup PyTorch with ROCm support inside a docker container.  Assumes a .deb based system. See [ROCm install](https://rocm.github.io/ROCmInstall.html) for supported operating systems and general information on the ROCm software stack.
 
-A ROCm install version 1.9.2 is required currently.
+A ROCm install version 2.1 is required currently.
 
 1) **Install or update rocm-dev on the host system:**<br>
 `sudo apt-get install rocm-dev`<br>
@@ -13,7 +13,7 @@ or<br>
 ### Recommended: Install using published PyTorch ROCm docker image
 
 2) **Obtain docker image:**<br>
-`docker pull rocm/pytorch:rocm1.9.2`
+`docker pull rocm/pytorch:rocm2.1`
 
 3) **Clone PyTorch repository on the host:**<br>
  `cd ~`<br>
