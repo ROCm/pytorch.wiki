@@ -11,12 +11,12 @@ _Legend::: N: Unittest group name, T: Total tests, F: Failed, E: Errors, S: Skip
     test_distributed									Not enabled yet
     test_distributions	190     0       0       4       0	0       186     99%
     test_indexing		49	0	0	0	0	0	49	100%
-    test_indexing_cuda		49	0	0	0	0	0	49	100%
+    test_indexing_cuda	49	0	0	0	0	0	49	100%
     test_jit		1780	0	0	45	16	3	1716	97%
     test_multiprocessing	        							Not enabled yet
     test_nccl			        						Not enabled yet
     test_nn			1280	0	0	28	27	1	1215	97%
-    test_numba_integration			4	0	0	0	3	0	1	100%
+    test_numba_integration	4	0	0	0	3	0	1	100%
     test_optim		48	0	0	0	0	0	48	100%
     test_sparse		254	0	0	32	30	0	192	86%
     test_torch		417	0	0	3	12	0	402	99%
