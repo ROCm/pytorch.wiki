@@ -34,3 +34,28 @@ Note: This will mount your host home directory on `/data` in the container.
 7) **Run individual example: Try ImageNet training** <br>
    `cd ~/examples/imagenet`<br>
    Follow instructions in `README.md`.
+
+## Running PyTorch with Caffe2 backend
+1) **Obtain docker image:**<br>
+`docker pull rocm/pytorch:rocm2.1_caffe2`<br>
+This image has Caffe2 installed and works for gfx900 and gfx906 architectures.<br>
+
+2) **Start a docker container using the downloaded image:**<br>
+`sudo docker run -it -v $HOME:/data --privileged --rm --device=/dev/kfd --device=/dev/dri --group-add video rocm/pytorch:rocm2.1_caffe2`<br>
+Note: This will mount your host home directory on `/data` in the container.
+
+3) **Confirm working setup:**<br>
+`cd ~ && python -c 'from caffe2.python import core' 2>/dev/null && echo "Success" || echo "Failure"`<br>
+
+4) **Runing benchmarks:**<br>
+Caffe2 benchmarking script supports the following networks *MLP, AlexNet, OverFeat, VGGA, Inception*
+
+To run benchmarks for networks MLP, AlexNet, OverFeat, VGGA, Inception run the command from pytorch home directory replacing `<name_of_the_network>` with one of the networks. 
+
+`cd /pytorch`
+`python caffe2/python/convnet_benchmarks.py --batch_size 64 --model <name_of_the_network> --engine MIOPEN`<br>
+
+5) ## Running example scripts
+Please refer to the example scripts in `caffe2/python/examples`. It currently has `resnet50_trainer.py` which can run ResNet's, ResNeXt's with various layer, groups, depth configurations and `char_rnn.py` which uses RNNs to do character level prediction.  
+An example resnet50_trainer command would like this:
+`python caffe2/python/examples/resnet50_trainer.py --train_data <path_to_train_data> --test_data <path_to_test_data> --batch_size 32 --epoch_size 32000 --num_epochs 10 --num_gpus 2`<br>
