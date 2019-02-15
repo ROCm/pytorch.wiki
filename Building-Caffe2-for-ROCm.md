@@ -8,7 +8,7 @@ This guide provides two options to run Caffe2.
 ## Option 1: Docker image with Caffe2 installed
 This option provides a docker image which has Caffe2 installed. Users can launch the docker container and train/run deep learning models directly. This docker image will run on both gfx900(Vega10-type GPU - MI25, Vega56, Vega64,...) and gfx906(Vega20-type GPU - MI50, MI60)
 1) **Launch the docker container**<br>
-`docker run -it --network=host --device=/dev/kfd --device=/dev/dri --group-add video rocm/caffe2:248-2.1`<br>
+`docker run -it --network=host --device=/dev/kfd --device=/dev/dri --group-add video rocm/pytorch:rocm2.1_caffe2`<br>
 This will automatically download the image if it does not exist on the host. You can also pass `-v` argument to mount any data directories on to the container.
 
 ## Option 2: Install using Caffe2 ROCm docker image.
