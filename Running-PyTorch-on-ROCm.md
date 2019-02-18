@@ -15,10 +15,10 @@ or<br>
 `sudo apt-get upgrade`<br>
 
 2) **Obtain docker image:**<br>
-`docker pull rocm/pytorch:rocm2.1_gfx900`
+`docker pull rocm/pytorch:rocm2.1_pytorch_gfx900`
 
 4) **Start a docker container using the downloaded image:**<br>
-`sudo docker run -it -v $HOME:/data --privileged --rm --device=/dev/kfd --device=/dev/dri --group-add video rocm/pytorch:rocm2.1_gfx900`<br>
+`sudo docker run -it -v $HOME:/data --privileged --rm --device=/dev/kfd --device=/dev/dri --group-add video rocm/pytorch:rocm2.1_pytorch_gfx900`<br>
 Note: This will mount your host home directory on `/data` in the container.
 
 5) **Confirm working setup:**<br>
