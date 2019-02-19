@@ -13,7 +13,7 @@ or<br>
 ### Recommended: Install using published PyTorch ROCm docker image
 
 2) **Obtain docker image:**<br>
-`docker pull rocm/pytorch:rocm2.1`
+`docker pull rocm/pytorch:rocm2.1_ubuntu16.04`
 
 3) **Clone PyTorch repository on the host:**<br>
  `cd ~`<br>
@@ -23,7 +23,7 @@ or<br>
  `git submodule update`<br>
 
 4) **Start a docker container using the downloaded image:**<br>
-`sudo docker run -it -v $HOME:/data --privileged --rm --device=/dev/kfd --device=/dev/dri --group-add video rocm/pytorch:rocm2.1`<br>
+`sudo docker run -it -v $HOME:/data --privileged --rm --device=/dev/kfd --device=/dev/dri --group-add video rocm/pytorch:rocm2.1_ubuntu16.04`<br>
 Note: This will mount your host home directory on `/data` in the container.
 
 5) **Change to previous PyTorch checkout from within the running docker:**<br>
