@@ -8,8 +8,8 @@ A Vega10 / gfx900 generation discrete graphics card is required (Vega56, Vega64,
 
 The image contains hipified PyTorch source, a clone of the PyTorch examples, and has PyTorch for gfx900 installed.
 
-1) **Install or update rocm-dev on the host system:**<br>
-`sudo apt-get install rocm-dev`<br>
+1) **Install or update rock-dkms on the host system:**<br>
+`sudo apt-get install rock-dkms`<br>
 or<br>
 `sudo apt-get update`<br>
 `sudo apt-get upgrade`<br>
