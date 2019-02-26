@@ -30,7 +30,7 @@ Note: This will mount your host home directory on `/data` in the container.
 `cd /data/pytorch`
 
 6) **Build PyTorch for ROCm:**<br>
-By default, PyTorch will build for gfx803, gfx900, and gfx906 (to see which AMD uarch you have, run `/opt/rocm/bin/rocm_agent_enumerator`, gfx900 are Vega10-type GPUs (MI25, Vega56, Vega64, ...) and work best). If you want to compile only for your uarch, `export PYTORCH_ROCM_ARCH=gfx900` to gf803, gfx900, or gfx906. Then build with<br>
+By default, PyTorch will build for gfx803, gfx900, and gfx906 simultaneously (to see which AMD uarch you have, run `/opt/rocm/bin/rocm_agent_enumerator`, gfx900 are Vega10-type GPUs (MI25, Vega56, Vega64, ...) and work best). If you want to compile only for your uarch, `export PYTORCH_ROCM_ARCH=gfx900` to gf803, gfx900, or gfx906. Then build with<br>
   `.jenkins/pytorch/build.sh`<br>
   This will first hipify the PyTorch sources and then compile using 4 concurrent jobs, needing 16 GB of RAM to be available to the docker image.
 
@@ -68,7 +68,7 @@ Note: This will mount your host home directory on `/data` in the container.
 `cd /data/pytorch`
 
 6) **Build PyTorch for ROCm:**<br>
-By default, PyTorch will build for gfx803, gfx900, and gfx906 (to see which AMD uarch you have, run `/opt/rocm/bin/rocm_agent_enumerator`, gfx900 are Vega10-type GPUs (MI25, Vega56, Vega64, ...) and work best). If you want to compile only for your uarch, `export PYTORCH_ROCM_ARCH=gfx900` to gf803, gfx900, or gfx906. Then build with<br>  `.jenkins/pytorch/build.sh`<br>
+By default, PyTorch will build for gfx803, gfx900, and gfx906 simultaneously (to see which AMD uarch you have, run `/opt/rocm/bin/rocm_agent_enumerator`, gfx900 are Vega10-type GPUs (MI25, Vega56, Vega64, ...) and work best). If you want to compile only for your uarch, `export PYTORCH_ROCM_ARCH=gfx900` to gf803, gfx900, or gfx906. Then build with<br>  `.jenkins/pytorch/build.sh`<br>
   This will first hipify the PyTorch sources and then compile using 4 concurrent jobs, needing 16 GB of RAM to be available to the docker image.
 
 7) **Confirm working installation:**<br>
@@ -108,7 +108,7 @@ Note: This will mount your host home directory on `/data` in the container.
    `python tools/amd_build/build_amd.py`<br>
 
 7) **Build and install pytorch:**<br>
-   By default, PyTorch will build for gfx803, gfx900, and gfx906 (to see which AMD uarch you have, run `/opt/rocm/bin/rocm_agent_enumerator`, gfx900 are Vega10-type GPUs (MI25, Vega56, Vega64, ...) and work best). If you want to compile only for your uarch, `export PYTORCH_ROCM_ARCH=gfx900` to gf803, gfx900, or gfx906. Then build with<br>
+   By default, PyTorch will build for gfx803, gfx900, and gfx906 simultaneously (to see which AMD uarch you have, run `/opt/rocm/bin/rocm_agent_enumerator`, gfx900 are Vega10-type GPUs (MI25, Vega56, Vega64, ...) and work best). If you want to compile only for your uarch, `export PYTORCH_ROCM_ARCH=gfx900` to gf803, gfx900, or gfx906. Then build with<br>
    `USE_ROCM=1 MAX_JOBS=4 python setup.py install --user`<br>
     Use`MAX_JOBS=n` to limit peak memory usage.  If building fails try falling back to fewer jobs. 4 jobs assume available 
     main memory of 16 GB or larger.
