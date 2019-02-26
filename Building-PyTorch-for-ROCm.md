@@ -4,8 +4,8 @@ This is a quick guide to setup PyTorch with ROCm support inside a docker contain
 
 A ROCm install version 2.1 is required currently.
 
-1) **Install or update rocm-dev on the host system:**<br>
-`sudo apt-get install rocm-dev`<br>
+1) **Install or update rock-dkms on the host system:**<br>
+`sudo apt-get install rock-dkms`<br>
 or<br>
 `sudo apt-get update`<br>
 `sudo apt-get upgrade`<br>
