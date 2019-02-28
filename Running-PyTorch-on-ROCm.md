@@ -4,9 +4,9 @@ This is a quick guide to run PyTorch with ROCm support inside a provided docker 
 
 A ROCm install version 2.1 is required currently.
 
-A Vega10 / gfx900 generation discrete graphics card is required (Vega56, Vega64, or MI25).
+A Vega10 generation discrete graphics card is recommended (Vega56, Vega64, or MI25).
 
-The image contains hipified PyTorch source, a clone of the PyTorch examples, and has PyTorch for gfx900 installed.
+The image contains hipified PyTorch source, a clone of the PyTorch examples, and has PyTorch for gfx803/gfx900/gfx906 installed.
 
 1) **Install or update rock-dkms on the host system:**<br>
 `sudo apt-get install rock-dkms`<br>
@@ -15,24 +15,29 @@ or<br>
 `sudo apt-get upgrade`<br>
 
 2) **Obtain docker image:**<br>
-`docker pull rocm/pytorch:rocm2.1_ubuntu16.04_pytorch_gfx900`
+`docker pull rocm/pytorch:rocm2.1_ubuntu16.04_pytorch`
+This docker image is tested for `gfx900` and `gfx906` GPUs and also can run on `gfx803` GPUs.
 
 4) **Start a docker container using the downloaded image:**<br>
-`sudo docker run -it -v $HOME:/data --privileged --rm --device=/dev/kfd --device=/dev/dri --group-add video rocm/pytorch:rocm2.1_ubuntu16.04_pytorch_gfx900`<br>
+`sudo docker run -it -v $HOME:/data --privileged --rm --device=/dev/kfd --device=/dev/dri --group-add video rocm/pytorch:rocm2.1_ubuntu16.04_pytorch`<br>
 Note: This will mount your host home directory on `/data` in the container.
 
 5) **Confirm working setup:**<br>
-   `cd ~/pytorch`
-   `PYTORCH_TEST_WITH_ROCM=1 python test/run_test.py --verbose`<br>
-   No tests will fail if the setup is correct and hardware is supported.
+   `.jenkins/pytorch/test.sh` <br>
+runs all CI unit tests and skips as appropriate on your system based on ROCm and, e.g., single or multi GPU configuration. No tests will fail if the compilation and installation is correct. Additionaly, this step will install torchvision whih most PyTorch script use to load models. E.g., running the pytorch examples requires torchvision. <br>
+Individual test sets can be run with <br>
+   `PYTORCH_TEST_WITH_ROCM=1 python test/test_nn.py --verbose`<br>
+   Where `test_nn.py` can be replaced with any other test set.
 
 6) **Run individual example: MNIST**<br>
-   `cd ~/examples/mnist`<br>
+   First clone the PyTorch examples repository:<br>
+   `git clone https://github.com/pytorch/examples.git`
+   `cd examples/mnist`<br>
    Follow instructions in `README.md`, in this case:<br>
    `pip install -r requirements.txt`
    `python main.py`
 7) **Run individual example: Try ImageNet training** <br>
-   `cd ~/examples/imagenet`<br>
+   `cd ../examples/imagenet`<br>
    Follow instructions in `README.md`.
 
 ## Running PyTorch with Caffe2 backend
