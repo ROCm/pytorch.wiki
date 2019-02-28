@@ -35,14 +35,13 @@ By default, PyTorch will build for gfx803, gfx900, and gfx906 simultaneously (to
   This will first hipify the PyTorch sources and then compile using 4 concurrent jobs, needing 16 GB of RAM to be available to the docker image.
 
 7) **Confirm working installation:**<br>
-   `PYTORCH_TEST_WITH_ROCM=1 python test/run_test.py --verbose`<br>
-   No tests will fail if the compilation and installation is correct.
+   `.jenkins/pytorch/test.sh` <br>
+runs all CI unit tests and skips as appropriate on your system based on ROCm and, e.g., single or multi GPU configuration. No tests will fail if the compilation and installation is correct. Additionaly, this step will install torchvision whih most PyTorch script use to load models. E.g., running the pytorch examples requires torchvision. <br>
+Individual test sets can be run with <br>
+   `PYTORCH_TEST_WITH_ROCM=1 python test/test_nn.py --verbose`<br>
+   Where `test_nn.py` can be replaced with any other test set.
 
-8) **Install torchvision:**<br>
-    `pip install torchvision`<br>
-    This step is optional but most PyTorch scripts will use torchvision to load models. E.g., running the pytorch examples requires torchvision.
-
-9) **Commit the container to preserve the pytorch install (from the host):**<br>
+8) **Commit the container to preserve the pytorch install (from the host):**<br>
    `sudo docker commit <container_id> -m 'pytorch installed'`<br>
 
 ### Option 2: Install using PyTorch upstream docker file
@@ -72,14 +71,13 @@ By default, PyTorch will build for gfx803, gfx900, and gfx906 simultaneously (to
   This will first hipify the PyTorch sources and then compile using 4 concurrent jobs, needing 16 GB of RAM to be available to the docker image.
 
 7) **Confirm working installation:**<br>
-   `PYTORCH_TEST_WITH_ROCM=1 python test/run_test.py --verbose`<br>
-   No tests will fail if the compilation and installation is correct.
+   `.jenkins/pytorch/test.sh` <br>
+runs all CI unit tests and skips as appropriate on your system based on ROCm and, e.g., single or multi GPU configuration. No tests will fail if the compilation and installation is correct. Additionaly, this step will install torchvision whih most PyTorch script use to load models. E.g., running the pytorch examples requires torchvision. <br>
+Individual test sets can be run with <br>
+   `PYTORCH_TEST_WITH_ROCM=1 python test/test_nn.py --verbose`<br>
+   Where `test_nn.py` can be replaced with any other test set.
 
-8) **Install torchvision:**<br>
-    `pip install torchvision`<br>
-    This step is optional but most PyTorch scripts will use torchvision to load models. E.g., running the pytorch examples requires torchvision.
-
-9) **Commit the container to preserve the pytorch install (from the host):**<br>
+8) **Commit the container to preserve the pytorch install (from the host):**<br>
    `sudo docker commit <container_id> -m 'pytorch installed'`<br>
 
 ### Option 3: Install using minimal ROCm docker file
@@ -114,14 +112,13 @@ Note: This will mount your host home directory on `/data` in the container.
     main memory of 16 GB or larger.
 
 8) **Confirm working installation:**<br>
-   `PYTORCH_TEST_WITH_ROCM=1 python test/run_test.py --verbose`<br>
-   No tests will fail if the compilation and installation is correct.
+   `.jenkins/pytorch/test.sh` <br>
+runs all CI unit tests and skips as appropriate on your system based on ROCm and, e.g., single or multi GPU configuration. No tests will fail if the compilation and installation is correct. Additionaly, this step will install torchvision whih most PyTorch script use to load models. E.g., running the pytorch examples requires torchvision. <br>
+Individual test sets can be run with <br>
+   `PYTORCH_TEST_WITH_ROCM=1 python test/test_nn.py --verbose`<br>
+   Where `test_nn.py` can be replaced with any other test set.
 
-9) **Install torchvision:**<br>
-    `pip install torchvision`<br>
-    This step is optional but most PyTorch scripts will use torchvision to load models. E.g., running the pytorch examples requires torchvision.
-
-10) **Commit the container to preserve the pytorch install (from the host):**<br>
+9) **Commit the container to preserve the pytorch install (from the host):**<br>
    `sudo docker commit <container_id> -m 'pytorch installed'`<br>
 
 ### Try PyTorch examples
