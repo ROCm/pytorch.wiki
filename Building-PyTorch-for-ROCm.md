@@ -107,7 +107,7 @@ Note: This will mount your host home directory on `/data` in the container.
 
 7) **Build and install pytorch:**<br>
    By default, PyTorch will build for gfx803, gfx900, and gfx906 simultaneously (to see which AMD uarch you have, run `/opt/rocm/bin/rocm_agent_enumerator`, gfx900 are Vega10-type GPUs (MI25, Vega56, Vega64, ...) and work best). If you want to compile only for your uarch, `export PYTORCH_ROCM_ARCH=gfx900` to gfx803, gfx900, or gfx906. Then build with<br>
-   `USE_ROCM=1 MAX_JOBS=4 python setup.py install --user`<br>
+   `USE_MKLDNN=0 USE_ROCM=1 MAX_JOBS=4 python setup.py install --user`<br>
     Use`MAX_JOBS=n` to limit peak memory usage.  If building fails try falling back to fewer jobs. 4 jobs assume available 
     main memory of 16 GB or larger.
 
