@@ -2,7 +2,7 @@
 
 This is a quick guide to setup PyTorch with ROCm support inside a docker container.  Assumes a .deb based system. See [ROCm install](https://rocm.github.io/ROCmInstall.html) for supported operating systems and general information on the ROCm software stack.
 
-A ROCm install version 2.1 is required currently.
+A ROCm install version 2.3 is required currently.
 
 1) **Install or update rock-dkms on the host system:**<br>
 `sudo apt-get install rock-dkms`<br>
@@ -13,7 +13,7 @@ or<br>
 ### Recommended: Install using published PyTorch ROCm docker image
 
 2) **Obtain docker image:**<br>
-`docker pull rocm/pytorch:rocm2.1_ubuntu16.04`
+`docker pull rocm/pytorch:rocm2.3_ubuntu16.04`
 
 3) **Clone PyTorch repository on the host:**<br>
  `cd ~`<br>
@@ -36,7 +36,7 @@ By default, PyTorch will build for gfx803, gfx900, and gfx906 simultaneously (to
 
 7) **Confirm working installation:**<br>
    `.jenkins/pytorch/test.sh` <br>
-runs all CI unit tests and skips as appropriate on your system based on ROCm and, e.g., single or multi GPU configuration. No tests will fail if the compilation and installation is correct. Additionaly, this step will install torchvision whih most PyTorch script use to load models. E.g., running the pytorch examples requires torchvision. <br>
+runs all CI unit tests and skips as appropriate on your system based on ROCm and, e.g., single or multi GPU configuration. No tests will fail if the compilation and installation is correct. Additionally, this step will install torchvision which most PyTorch script use to load models. E.g., running the PyTorch examples requires torchvision. <br>
 Individual test sets can be run with <br>
    `PYTORCH_TEST_WITH_ROCM=1 python test/test_nn.py --verbose`<br>
    Where `test_nn.py` can be replaced with any other test set.
