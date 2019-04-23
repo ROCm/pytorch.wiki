@@ -19,8 +19,7 @@ or<br>
  `cd ~`<br>
  `git clone https://github.com/pytorch/pytorch.git`<br>
  `cd pytorch`<br>
- `git submodule init`<br>
- `git submodule update`<br>
+ `git submodule update --init --recursive`<br>
 
 4) **Start a docker container using the downloaded image:**<br>
 `sudo docker run -it -v $HOME:/data --privileged --rm --device=/dev/kfd --device=/dev/dri --group-add video rocm/pytorch:rocm2.1_ubuntu16.04`<br>
@@ -50,8 +49,7 @@ Individual test sets can be run with <br>
  `cd ~`<br>
  `git clone https://github.com/pytorch/pytorch.git`<br>
  `cd pytorch`<br>
- `git submodule init`<br>
- `git submodule update`<br>
+ `git submodule update --init --recursive`<br>
 
 3) **Build PyTorch docker image:**<br>
 `cd pytorch/docker/caffe2/jenkins`<br>
@@ -72,7 +70,7 @@ By default, PyTorch will build for gfx803, gfx900, and gfx906 simultaneously (to
 
 7) **Confirm working installation:**<br>
    `.jenkins/pytorch/test.sh` <br>
-runs all CI unit tests and skips as appropriate on your system based on ROCm and, e.g., single or multi GPU configuration. No tests will fail if the compilation and installation is correct. Additionaly, this step will install torchvision whih most PyTorch script use to load models. E.g., running the pytorch examples requires torchvision. <br>
+runs all CI unit tests and skips as appropriate on your system based on ROCm and, e.g., single or multi GPU configuration. No tests will fail if the compilation and installation is correct. Additionally, this step will install torchvision whih most PyTorch script use to load models. E.g., running the pytorch examples requires torchvision. <br>
 Individual test sets can be run with <br>
    `PYTORCH_TEST_WITH_ROCM=1 python test/test_nn.py --verbose`<br>
    Where `test_nn.py` can be replaced with any other test set.
@@ -98,8 +96,7 @@ Note: This will mount your host home directory on `/data` in the container.
    `cd ~`<br>
    `git clone https://github.com/pytorch/pytorch.git` or `git clone https://github.com/ROCmSoftwarePlatform/pytorch.git`<br>
    `cd pytorch`<br>
-   `git submodule init`<br>
-   `git submodule update`<br>
+   `git submodule update --init --recursive`<br>
 
 6) **Run "hipify" to prepare source code (in the container)**:<br>
    `cd /data/pytorch/`<br>
@@ -113,13 +110,57 @@ Note: This will mount your host home directory on `/data` in the container.
 
 8) **Confirm working installation:**<br>
    `.jenkins/pytorch/test.sh` <br>
-runs all CI unit tests and skips as appropriate on your system based on ROCm and, e.g., single or multi GPU configuration. No tests will fail if the compilation and installation is correct. Additionaly, this step will install torchvision whih most PyTorch script use to load models. E.g., running the pytorch examples requires torchvision. <br>
+runs all CI unit tests and skips as appropriate on your system based on ROCm and, e.g., single or multi GPU configuration. No tests will fail if the compilation and installation is correct. Additionally, this step will install torchvision whih most PyTorch script use to load models. E.g., running the pytorch examples requires torchvision. <br>
 Individual test sets can be run with <br>
    `PYTORCH_TEST_WITH_ROCM=1 python test/test_nn.py --verbose`<br>
    Where `test_nn.py` can be replaced with any other test set.
 
 9) **Commit the container to preserve the pytorch install (from the host):**<br>
    `sudo docker commit <container_id> -m 'pytorch installed'`<br>
+
+### Option 4: Install directly on host
+This is an option for advanced users that can analyze and solve potential problems arising from their environment and/or dependencies. This assumes a `python2.7` based install, `python3.6` will work but pip dependencies may be different.
+
+1) **Install ROCm and ROCm dependencies on host**<br>
+   Follow instructions in [ROCm install documentation](https://rocm.github.io/ROCmInstall.html). In particular, the following packages must be installed:<br>
+  `rock-dkms rocm-dev rocm-libs miopen-hip hipsparse hip-thrust rccl`
+
+2) **Install PyTorch package requirements:**<br>
+   Using the package manager of your distribution (`apt` or `yum`) install `git python-pip libopenblas-dev cmake libnuma-dev autoconf build-essential ca-certificates curl libgoogle-glog-dev libhiredis-dev libiomp-dev libleveldb-dev liblmdb-dev libopencv-dev  libpthread-stubs0-dev libsnappy-dev sudo vim libprotobuf-dev protobuf-compiler`.<br>
+   Package names are for Ubuntu 16.04, other distributions may have different naming.
+
+3) **Install PyTorch pip requirements:**<br>
+   `pip install enum34 numpy pyyaml setuptools typing cffi future hypothesis`
+
+4) **Adjust ROCm internal dependency declarations:**<br>
+   This is a current shortcoming that we will address in a future ROCm release. Please be aware that this alters your ROCm installation!<br>
+   `sed -i 's/find_dependency(hip)/find_dependency(HIP)/g' /opt/rocm/rocsparse/lib/cmake/rocsparse/rocsparse-config.cmake`<br>
+    `sed -i 's/find_dependency(hip)/find_dependency(HIP)/g' /opt/rocm/rocfft/lib/cmake/rocfft/rocfft-config.cmake`<br>
+    `sed -i 's/find_dependency(hip)/find_dependency(HIP)/g' /opt/rocm/miopen/lib/cmake/miopen/miopen-config.cmake`<br>
+    `sed -i 's/find_dependency(hip)/find_dependency(HIP)/g' /opt/rocm/rocblas/lib/cmake/rocblas/rocblas-config.cmake`<br>
+
+5) **Clone pytorch master:**<br>
+   `cd ~`<br>
+   `git clone https://github.com/pytorch/pytorch.git` or `git clone https://github.com/ROCmSoftwarePlatform/pytorch.git`<br>
+   `cd pytorch`<br>
+   `git submodule update --init --recursive`<br>
+
+6) **Run "hipify" to prepare source code**:<br>
+   `cd /data/pytorch/`<br>
+   `python tools/amd_build/build_amd.py`<br>
+
+7) **Build and install pytorch:**<br>
+   By default, PyTorch will build for gfx803, gfx900, and gfx906 simultaneously (to see which AMD uarch you have, run `/opt/rocm/bin/rocm_agent_enumerator`, gfx900 are Vega10-type GPUs (MI25, Vega56, Vega64, ...) and work best). If you want to compile only for your uarch, `export PYTORCH_ROCM_ARCH=gfx900` to gfx803, gfx900, or gfx906. Then build with<br>
+   `USE_ROCM=1 USE_LMDB=1 USE_OPENCV=1 MAX_JOBS=4 python setup.py install --user`<br>
+    Use`MAX_JOBS=n` to limit peak memory usage.  If building fails try falling back to fewer jobs. 4 jobs assume available 
+    main memory of 16 GB or larger.
+
+8) **Confirm working installation:**<br>
+   `PYTORCH_TEST_WITH_ROCM=1 python test/run_test.py --verbose`<br>
+runs all unit tests and skips as appropriate on your system based on ROCm and, e.g., single or multi GPU configuration. No tests will fail if the compilation and installation is correct.<br>
+Individual test sets can be run with <br>
+   `PYTORCH_TEST_WITH_ROCM=1 python test/test_nn.py --verbose`<br>
+   Where `test_nn.py` can be replaced with any other test set.
 
 ### Try PyTorch examples
 1) **Clone the PyTorch examples repository:**<br>
