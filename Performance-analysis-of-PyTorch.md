@@ -5,7 +5,7 @@ The PyTorch port to ROCm is under active development especially in regards to pe
 We supply a small microbenchmarking script for PyTorch training on ROCm. To use, download [micro_benchmarking_pytorch.py](https://raw.githubusercontent.com/wiki/ROCmSoftwarePlatform/pytorch/micro_benchmarking_pytorch.py) and [fp16util.py](https://raw.githubusercontent.com/wiki/ROCmSoftwarePlatform/pytorch/fp16util.py).
 
 To execute:
-`python micro_benchmarking_pytorch.py --network <network name> [--batch-size <batch size> ] [--iterations <number of iterations>] [--fp16 <0 or 1> ]`
+`python micro_benchmarking_pytorch.py --network <network name> [--batch-size <batch size> ] [--iterations <number of iterations>] [--fp16 <0 or 1> ] [--dataparallel] [--device_ids <comma separated list (no spaces) of GPU indices (0-indexed) to run dataparallel api on>]`
 
 Possible network names are: `alexnet`, `densenet121`, `inception_v3`, `resnet50`, `resnet101`, `SqueezeNet`, and  `vgg16`.
 
