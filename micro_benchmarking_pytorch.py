@@ -8,8 +8,6 @@ import sys
 import math
 import torch.nn as nn
 from fp16util import network_to_half, get_param_copy
-from shufflenet import shufflenet
-from shufflenet_v2 import shufflenet as shufflenet_v2
 
 def weight_init(m):
     if isinstance(m, nn.Conv2d):
@@ -136,7 +134,10 @@ def main():
     run_fp16 = args.fp16
     dataparallel = args.dataparallel
     device_ids_str = args.device_ids
-    device_ids = [int(x) for x in device_ids_str.split(",")]
+    if (args.device_ids):
+        device_ids = [int(x) for x in device_ids_str.split(",")]
+    else:
+        device_ids = None
 
     run_benchmarking(net, batch_size, iterations, run_fp16, dataparallel, device_ids)
 
@@ -149,7 +150,7 @@ if __name__ == '__main__':
     parser.add_argument("--iterations", type=int, required=False, default=20, help="Iterations")
     parser.add_argument("--fp16", type=int, required=False, default=0,help="FP16 mixed precision benchmarking")
     parser.add_argument("--dataparallel", action='store_true', required=False, help="Use torch.nn.DataParallel api to run on multiple devices")
-    parser.add_argument("--device_ids", type=str, required=False, help="Comma-separated list (no spaces) to specify which devices (0-indexed) to run dataparallel api on")
+    parser.add_argument("--device_ids", type=str, required=False, default=None, help="Comma-separated list (no spaces) to specify which devices (0-indexed) to run dataparallel api on")
 
     args = parser.parse_args()
 
