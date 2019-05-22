@@ -42,14 +42,6 @@ def get_network(net):
         return torchvision.models.resnet101().to(device="cuda")
     elif (net == "resnet152"):
         return torchvision.models.resnet152().to(device="cuda")
-    elif (net == "shufflenet"):
-        model = shufflenet().to(device="cuda")
-        model.apply(weight_init)
-        return model
-    elif (net == "shufflenet_v2"):
-        model = shufflenet_v2().to(device="cuda")
-        model.apply(weight_init)
-        return model
     elif (net == "SqueezeNet"):
         return torchvision.models.squeezenet1_0().to(device="cuda")
     elif (net == "SqueezeNet1.1"):
@@ -144,7 +136,7 @@ def main():
 if __name__ == '__main__':
     parser = argparse.ArgumentParser()
     parser.add_argument("--network", type=str, 
-        choices=['alexnet', 'vgg11', 'vgg13', 'vgg16', 'vgg19', 'vgg11_bn', 'vgg13_bn', 'vgg16_bn', 'vgg19_bn', 'resnet18', 'resnet34', 'resnet50', 'resnet101', 'resnet152', 'shufflenet', 'shufflenet_v2', 'SqueezeNet', 'SqueezeNet1.1', 'densenet121', 'densenet169', 'densenet201', 'densenet161', 'inception_v3'],
+        choices=['alexnet', 'vgg11', 'vgg13', 'vgg16', 'vgg19', 'vgg11_bn', 'vgg13_bn', 'vgg16_bn', 'vgg19_bn', 'resnet18', 'resnet34', 'resnet50', 'resnet101', 'resnet152', 'SqueezeNet', 'SqueezeNet1.1', 'densenet121', 'densenet169', 'densenet201', 'densenet161', 'inception_v3'],
         required=True, help="Network to run.")
     parser.add_argument("--batch-size" , type=int, required=False, default=64, help="Batch size")
     parser.add_argument("--iterations", type=int, required=False, default=20, help="Iterations")
