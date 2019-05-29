@@ -46,14 +46,14 @@ Please refer to the example scripts in `caffe2/python/examples`. It currently ha
 1) **Training using synthetic data**<br> 
 `python caffe2/python/examples/resnet50_trainer.py --train_data null --batch_size 64 --epoch_size 6400 --num_epochs 2 --num_gpus 1` 
 2) **Training using imagenet:** The training script expects imagenet data to be in lmdb format for training and validation data sets whose paths needs to passed to `train_data` and `test_data` arguments respectively.<br>
-`python caffe2/python/examples/resnet50_trainer.py --train_data <path_to_train_lmdb_dir> --test_data <path_to_val_lmdb_dir> --batch_size 64 --epoch_size 6400 --num_epochs 2 --num_gpus 1`<br>
+`python caffe2/python/examples/resnet50_trainer.py --train_data <path_to_train_lmdb_dir> --test_data <path_to_val_lmdb_dir> --batch_size 64 --epoch_size 1281167 --num_epochs 91 --num_gpus 1`<br>
 Please tune batch_size, epoch_size, num_epochs, num_gpus arguments according to your requirement.
 
 ### Example 2 - ResNeXt-101 training
 1) **Training using synthetic data**<br> 
 `python caffe2/python/examples/resnet50_trainer.py --resnext_num_groups 32 --resnext_width_per_group 4 --num_layers 101 --train_data null --batch_size 64 --epoch_size 6400 --num_epochs 2 --num_gpus 1` 
 2) **Training using imagenet:** The training script expects imagenet data to be in lmdb format for training and validation data sets whose paths needs to passed to `train_data` and `test_data` arguments respectively.<br>
-`python caffe2/python/examples/resnet50_trainer.py --resnext_num_groups 32 --resnext_width_per_group 4 --num_layers 101 --train_data <path_to_train_lmdb_dir> --test_data <path_to_val_lmdb_dir> --batch_size 64 --epoch_size 6400 --num_epochs 2 --num_gpus 1`<br>
+`python caffe2/python/examples/resnet50_trainer.py --resnext_num_groups 32 --resnext_width_per_group 4 --num_layers 101 --train_data <path_to_train_lmdb_dir> --test_data <path_to_val_lmdb_dir> --batch_size 64 --epoch_size 1281166 --num_epochs 91 --num_gpus 1`<br>
 Please tune batch_size, epoch_size, num_epochs, num_gpus arguments according to your requirement.
 
 ## Building own docker images
