@@ -42,14 +42,14 @@ To run benchmarks for networks MLP, AlexNet, OverFeat, VGGA, Inception run the c
 
 ## Running example scripts
 Please refer to the example scripts in `caffe2/python/examples`. It currently has `resnet50_trainer.py` which can run ResNet's, ResNeXt's with various layer, groups, depth configurations and `char_rnn.py` which uses RNNs to do character level prediction.
-### Example 1 - ResNet-50 training.
+### Example 1 - ResNet-50 training
 1) **Training using synthetic data**<br> 
 `python caffe2/python/examples/resnet50_trainer.py --train_data null --batch_size 64 --epoch_size 6400 --num_epochs 2 --num_gpus 1` 
 2) **Training using imagenet:** The training script expects imagenet data to be in lmdb format for training and validation data sets whose paths needs to passed to `train_data` and `test_data` arguments respectively.<br>
 `python caffe2/python/examples/resnet50_trainer.py --train_data <path_to_train_lmdb_dir> --test_data <path_to_val_lmdb_dir> --batch_size 64 --epoch_size 6400 --num_epochs 2 --num_gpus 1`<br>
 Please tune batch_size, epoch_size, num_epochs, num_gpus arguments according to your requirement.
 
-### Example 2 - ResNeXt-101 training.
+### Example 2 - ResNeXt-101 training
 1) **Training using synthetic data**<br> 
 `python caffe2/python/examples/resnet50_trainer.py --resnext_num_groups 32 --resnext_width_per_group 4 --num_layers 101 --train_data null --batch_size 64 --epoch_size 6400 --num_epochs 2 --num_gpus 1` 
 2) **Training using imagenet:** The training script expects imagenet data to be in lmdb format for training and validation data sets whose paths needs to passed to `train_data` and `test_data` arguments respectively.<br>
