@@ -131,10 +131,20 @@ def run_benchmarking(net, batch_size, iterations, run_fp16, dataparallel, distri
     print ("OK: finished running benchmark..")
     print ("--------------------SUMMARY--------------------------")
     print ("Microbenchmark for network : {}".format(net))
+    if (distributed_dataparallel):
+      print ("--------This process: rank " + str(distributed_parameters['rank']) + "--------");
     print ("Num devices: {}".format(num_devices))
     print ("Mini batch size [img] : {}".format(batch_size))
     print ("Time per mini-batch : {}".format(time_per_batch))
     print ("Throughput [img/sec] : {}".format(batch_size/time_per_batch))
+    if (distributed_dataparallel):
+      print ("")
+      print ("--------Overall (all ranks) (assuming same num/type devices for each rank)--------")
+      world_size = distributed_parameters['world_size']
+      print ("Num devices: {}".format(num_devices*world_size))
+      print ("Mini batch size [img] : {}".format(batch_size*world_size))
+      print ("Time per mini-batch : {}".format(time_per_batch))
+      print ("Throughput [img/sec] : {}".format(batch_size*world_size/time_per_batch))
 
 def main():
     net = args.network
