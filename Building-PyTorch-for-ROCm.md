@@ -22,7 +22,7 @@ or<br>
  `git submodule update --init --recursive`<br>
 
 4) **Start a docker container using the downloaded image:**<br>
-`sudo docker run -it -v $HOME:/data --privileged --rm --device=/dev/kfd --device=/dev/dri --group-add video rocm/pytorch:rocm2.1_ubuntu16.04`<br>
+`sudo docker run -it -v $HOME:/data --privileged --rm --device=/dev/kfd --device=/dev/dri --group-add video rocm/pytorch:rocm2.3_ubuntu16.04`<br>
 Note: This will mount your host home directory on `/data` in the container.
 
 5) **Change to previous PyTorch checkout from within the running docker:**<br>
