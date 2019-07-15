@@ -121,6 +121,8 @@ Individual test sets can be run with <br>
 ### Option 4: Install directly on host
 This is an option for advanced users that can analyze and solve potential problems arising from their environment and/or dependencies. This assumes a `python2.7` based install, `python3.6` will work but pip dependencies may be different.
 
+Note: We've received a report that as of ROCm 2.6, the host system must have gcc newer than version 6, same report indicates version 8 works.
+
 1) **Install ROCm and ROCm dependencies on host**<br>
    Follow instructions in [ROCm install documentation](https://rocm.github.io/ROCmInstall.html). In particular, the following packages must be installed:<br>
   `rock-dkms rocm-dev rocm-libs miopen-hip hipsparse hip-thrust rccl`
