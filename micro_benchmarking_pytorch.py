@@ -8,6 +8,8 @@ import sys
 import math
 import torch.nn as nn
 from fp16util import network_to_half, get_param_copy
+from shufflenet import shufflenet
+from shufflenet_v2 import shufflenet as shufflenet_v2
 
 def weight_init(m):
     if isinstance(m, nn.Conv2d):
@@ -18,7 +20,7 @@ def weight_init(m):
     elif isinstance(m, nn.BatchNorm2d):
         m.weight.data.fill_(1)
         m.bias.data.zero_()
-
+#'shufflenet_v2_x0_5', 'shufflenet_v2_x1_0', 'shufflenet_v2_x1_5', 'shufflenet_v2_x2_0', 'shufflenetv2'
 def get_network(net):
     if (net == "alexnet"):
         return torchvision.models.alexnet().to(device="cuda")
@@ -30,8 +32,14 @@ def get_network(net):
         return torchvision.models.densenet169().to(device="cuda")
     elif (net == "densenet201"):
         return torchvision.models.densenet201().to(device="cuda")
+    elif (net == "googlenet"):
+        return torchvision.models.googlenet().to(device="cuda")
+    elif (net == "inception"):
+        return torchvision.models.inception(aux_logits=False).to(device="cuda")
     elif (net == "inception_v3"):
         return torchvision.models.inception_v3(aux_logits=False).to(device="cuda")
+    elif (net == "mobilenet_v2"):
+        return torchvision.models.mobilenet_v2().to(device="cuda")
     elif (net == "resnet18"):
         return torchvision.models.resnet18().to(device="cuda")
     elif (net == "resnet34"):
@@ -42,6 +50,20 @@ def get_network(net):
         return torchvision.models.resnet101().to(device="cuda")
     elif (net == "resnet152"):
         return torchvision.models.resnet152().to(device="cuda")
+    elif (net == "resnext50"):
+        return torchvision.models.resnext50_32x4d().to(device="cuda")
+    elif (net == "resnext101"):
+        return torchvision.models.resnext101_32x8d().to(device="cuda")
+    elif (net == "shufflenet"):
+        model = shufflenet().to(device="cuda")
+        model.apply(weight_init)
+        return model
+    elif (net == "shufflenet_v2_x05"):
+        return torchvision.models.shufflenet_v2_x0_5().to(device="cuda")
+    elif (net == "shufflenet_v2_x10"):
+        return torchvision.models.shufflenet_v2_x1_0().to(device="cuda")
+    elif (net == "shufflenet_v2_x15"):
+        return torchvision.models.shufflenet_v2_x1_5().to(device="cuda")	
     elif (net == "SqueezeNet"):
         return torchvision.models.squeezenet1_0().to(device="cuda")
     elif (net == "SqueezeNet1.1"):
@@ -62,6 +84,15 @@ def get_network(net):
         return torchvision.models.vgg16_bn().to(device="cuda")
     elif (net == "vgg19_bn"):
         return torchvision.models.vgg19_bn().to(device="cuda")
+    # segmentation models
+    elif (net == "deeplabv3_resnet50"):
+        return torchvision.models.segmentation.deeplabv3_resnet50().to(device="cuda")
+    elif (net == "deeplabv3_resnet101"):
+        return torchvision.models.segmentation.deeplabv3_resnet101().to(device="cuda")
+    elif (net == "fcn_resnet50"):
+        return torchvision.models.segmentation.deeplabv3_resnet50().to(device="cuda")
+    elif (net == "fcn_resnet101"):
+        return torchvision.models.segmentation.deeplabv3_resnet101().to(device="cuda")
     else:
         print ("ERROR: not a supported model.")
         sys.exit(1)
@@ -69,6 +100,7 @@ def get_network(net):
 def forwardbackward(inp, optimizer, network, target):
     optimizer.zero_grad()
     out = network(inp)
+    # WIP: googlenet, deeplabv3_*, fcn_* missing log_softmax for this to work
     loss = torch.nn.functional.cross_entropy(out, target)
     loss.backward()
     optimizer.step()
@@ -175,7 +207,7 @@ def main():
 if __name__ == '__main__':
     parser = argparse.ArgumentParser()
     parser.add_argument("--network", type=str, 
-        choices=['alexnet', 'vgg11', 'vgg13', 'vgg16', 'vgg19', 'vgg11_bn', 'vgg13_bn', 'vgg16_bn', 'vgg19_bn', 'resnet18', 'resnet34', 'resnet50', 'resnet101', 'resnet152', 'SqueezeNet', 'SqueezeNet1.1', 'densenet121', 'densenet169', 'densenet201', 'densenet161', 'inception_v3'],
+        choices=['alexnet', 'vgg11', 'vgg13', 'vgg16', 'vgg19', 'vgg11_bn', 'vgg13_bn', 'vgg16_bn', 'vgg19_bn', 'resnet18', 'resnet34', 'resnet50', 'resnet101', 'resnet152', 'shufflenet', 'shufflenet_v2_x05', 'shufflenet_v2_x10', 'shufflenet_v2_x15', 'SqueezeNet', 'SqueezeNet1.1', 'densenet121', 'densenet169', 'densenet201', 'densenet161', 'inception', 'inception_v3', 'resnext50', 'resnext101', 'mobilenet_v2', 'googlenet' , 'deeplabv3_resnet50', 'deeplabv3_resnet101', 'fcn_resnet50', 'fcn_resnet101' ],
         required=True, help="Network to run.")
     parser.add_argument("--batch-size" , type=int, required=False, default=64, help="Batch size (will be split among devices used by this invocation)")
     parser.add_argument("--iterations", type=int, required=False, default=20, help="Iterations")
