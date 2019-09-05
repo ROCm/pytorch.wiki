@@ -40,7 +40,6 @@ RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-ins
   libpthread-stubs0-dev \
   make \
   miopen-hip \
-  miopengemm \
   python-dev \
   python-future \
   python-yaml \
@@ -60,8 +59,9 @@ RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-ins
   rocrand \
   rocblas \
   rocfft \
-  hipsparse \
-  hip-thrust && \
+  hipcub \
+  rocthrust \
+  hipsparse && \
   curl -sL https://apt.llvm.org/llvm-snapshot.gpg.key | apt-key add - && \
   sh -c 'echo deb [arch=amd64] http://apt.llvm.org/xenial/ llvm-toolchain-xenial-7 main > /etc/apt/sources.list.d/llvm7.list' && \
   sh -c 'echo deb-src http://apt.llvm.org/xenial/ llvm-toolchain-xenial-7 main >> /etc/apt/sources.list.d/llvm7.list' && \
