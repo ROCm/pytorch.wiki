@@ -2,7 +2,7 @@
 
 This is a quick guide to setup PyTorch with ROCm support inside a docker container.  Assumes a .deb based system. See [ROCm install](https://rocm.github.io/ROCmInstall.html) for supported operating systems and general information on the ROCm software stack.
 
-A ROCm install version 2.3 is required currently.
+A ROCm install version 2.7 is required currently.
 
 1) **Install or update rock-dkms on the host system:**<br>
 `sudo apt-get install rock-dkms`<br>
@@ -13,7 +13,7 @@ or<br>
 ### Recommended: Install using published PyTorch ROCm docker image
 
 2) **Obtain docker image:**<br>
-`docker pull rocm/pytorch:rocm2.3_ubuntu16.04`
+`docker pull rocm/pytorch:rocm2.7_ubuntu16.04`
 
 3) **Clone PyTorch repository on the host:**<br>
  `cd ~`<br>
@@ -22,7 +22,7 @@ or<br>
  `git submodule update --init --recursive`<br>
 
 4) **Start a docker container using the downloaded image:**<br>
-`sudo docker run -it -v $HOME:/data --privileged --rm --device=/dev/kfd --device=/dev/dri --group-add video rocm/pytorch:rocm2.3_ubuntu16.04`<br>
+`sudo docker run -it -v $HOME:/data --privileged --rm --device=/dev/kfd --device=/dev/dri --group-add video rocm/pytorch:rocm2.7_ubuntu16.04`<br>
 Note: This will mount your host home directory on `/data` in the container.
 
 5) **Change to previous PyTorch checkout from within the running docker:**<br>
@@ -125,7 +125,7 @@ Note: We've received a report that as of ROCm 2.6, the host system must have gcc
 
 1) **Install ROCm and ROCm dependencies on host**<br>
    Follow instructions in [ROCm install documentation](https://rocm.github.io/ROCmInstall.html). In particular, the following packages must be installed:<br>
-  `rock-dkms rocm-dev rocm-libs miopen-hip hipsparse hip-thrust rccl`
+  `rock-dkms rocm-dev rocm-libs miopen-hip hipsparse rocthrust hipcub rccl`
 
 2) **Install PyTorch package requirements:**<br>
    Using the package manager of your distribution (`apt` or `yum`) install `git python-pip libopenblas-dev cmake libnuma-dev autoconf build-essential ca-certificates curl libgoogle-glog-dev libhiredis-dev libiomp-dev libleveldb-dev liblmdb-dev libopencv-dev  libpthread-stubs0-dev libsnappy-dev sudo vim libprotobuf-dev protobuf-compiler`.<br>
