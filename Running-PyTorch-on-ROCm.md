@@ -2,7 +2,7 @@
 
 This is a quick guide to run PyTorch with ROCm support inside a provided docker image.  Assumes a .deb based system. See [ROCm install](https://rocm.github.io/ROCmInstall.html) for supported operating systems and general information on the ROCm software stack.
 
-A ROCm install version 2.3 is required currently.
+A ROCm install version 2.7 is required currently.
 
 A Vega10 generation discrete graphics card is recommended (Vega56, Vega64, or MI25).
 
@@ -19,7 +19,7 @@ or<br>
 This docker image is tested for `gfx900` and `gfx906` GPUs and also can run on `gfx803` GPUs.
 
 4) **Start a docker container using the downloaded image:**<br>
-`sudo docker run -it -v $HOME:/data --privileged --rm --device=/dev/kfd --device=/dev/dri --group-add video rocm/pytorch:rocm2.3_ubuntu16.04_pytorch`<br>
+`sudo docker run -it -v $HOME:/data --privileged --rm --device=/dev/kfd --device=/dev/dri --group-add video rocm/pytorch:rocm2.7_ubuntu16.04_pytorch`<br>
 Note: This will mount your host home directory on `/data` in the container.
 
 5) **Confirm working setup:**<br>
