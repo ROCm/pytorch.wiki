@@ -7,6 +7,7 @@ import os
 import sys
 import math
 import torch.nn as nn
+import torch.multiprocessing as mp
 from fp16util import network_to_half, get_param_copy
 from shufflenet import shufflenet
 from shufflenet_v2 import shufflenet as shufflenet_v2
@@ -110,9 +111,24 @@ def rendezvous(distributed_parameters):
     torch.distributed.init_process_group(backend=distributed_parameters['dist_backend'], init_method=distributed_parameters['dist_url'], rank=distributed_parameters['rank'], world_size=distributed_parameters['world_size'])
     print("Rendezvous complete. Created process group...")
 
-def run_benchmarking(net, batch_size, iterations, run_fp16, dataparallel, distributed_dataparallel, device_ids=None, distributed_parameters=None):
+def run_benchmarking_wrapper(net, batch_size, iterations, run_fp16, dataparallel, distributed_dataparallel, device_ids=None, distributed_parameters=None):
+    if (dataparallel or distributed_dataparallel):
+        ngpus = len(device_ids) if device_ids else torch.cuda.device_count()
+    else:
+        ngpus = 1
+
+    if (distributed_dataparallel):
+        # Assumption below that each process launched with --distributed_dataparallel has the same number of devices visible/specified
+        distributed_parameters['world_size'] = ngpus * distributed_parameters['world_size']
+        distributed_parameters['rank'] = ngpus * distributed_parameters['rank']
+        mp.spawn(run_benchmarking, nprocs=ngpus, args=(ngpus, net, batch_size, iterations, run_fp16, dataparallel, distributed_dataparallel, device_ids, distributed_parameters))
+    else:
+        run_benchmarking(0, ngpus, net, batch_size, iterations, run_fp16, dataparallel, distributed_dataparallel, device_ids=None, distributed_parameters=None)
+
+def run_benchmarking(local_rank, ngpus, net, batch_size, iterations, run_fp16, dataparallel, distributed_dataparallel, device_ids=None, distributed_parameters=None):
     if device_ids:
-        torch.cuda.set_device("cuda:%d" % device_ids[0])
+        assert ngpus == len(device_ids)
+        torch.cuda.set_device("cuda:%d" % device_ids[local_rank])
     else:
         torch.cuda.set_device("cuda:0")
 
@@ -121,14 +137,16 @@ def run_benchmarking(net, batch_size, iterations, run_fp16, dataparallel, distri
         network = network_to_half(network)
 
     if (dataparallel):
-        network = torch.nn.DataParallel(network, device_ids=device_ids)
-        num_devices = len(device_ids) if device_ids is not None else torch.cuda.device_count()
+        devices_to_run_on = device_ids if device_ids else list(range(ngpus))
+        print ("INFO: Running dataparallel on devices: {}".format(str(devices_to_run_on)))
+        network = torch.nn.DataParallel(network, device_ids=devices_to_run_on)
     elif (distributed_dataparallel):
+        distributed_parameters['rank'] += local_rank
         rendezvous(distributed_parameters)
-        network = torch.nn.parallel.DistributedDataParallel(network, device_ids=device_ids)
-        num_devices = len(device_ids) if device_ids is not None else torch.cuda.device_count()
-    else:
-        num_devices = 1
+        devices_to_run_on = [(device_ids[local_rank] if device_ids else local_rank)]
+        print ("INFO: Rank {} running distributed_dataparallel on devices: {}".format(distributed_parameters['rank'], str(devices_to_run_on)))
+        network = torch.nn.parallel.DistributedDataParallel(network, device_ids=devices_to_run_on)
+        batch_size = int(batch_size / ngpus)
 
     if (net == "inception_v3"):
         inp = torch.randn(batch_size, 3, 299, 299, device="cuda")
@@ -165,7 +183,9 @@ def run_benchmarking(net, batch_size, iterations, run_fp16, dataparallel, distri
     print ("Microbenchmark for network : {}".format(net))
     if (distributed_dataparallel):
       print ("--------This process: rank " + str(distributed_parameters['rank']) + "--------");
-    print ("Num devices: {}".format(num_devices))
+      print ("Num devices: 1")
+    else:
+      print ("Num devices: {}".format(ngpus))
     print ("Mini batch size [img] : {}".format(batch_size))
     print ("Time per mini-batch : {}".format(time_per_batch))
     print ("Throughput [img/sec] : {}".format(batch_size/time_per_batch))
@@ -173,7 +193,7 @@ def run_benchmarking(net, batch_size, iterations, run_fp16, dataparallel, distri
       print ("")
       print ("--------Overall (all ranks) (assuming same num/type devices for each rank)--------")
       world_size = distributed_parameters['world_size']
-      print ("Num devices: {}".format(num_devices*world_size))
+      print ("Num devices: {}".format(world_size))
       print ("Mini batch size [img] : {}".format(batch_size*world_size))
       print ("Time per mini-batch : {}".format(time_per_batch))
       print ("Throughput [img/sec] : {}".format(batch_size*world_size/time_per_batch))
@@ -202,7 +222,7 @@ def main():
                args.dist_backend is not None and \
                args.dist_url is not None, "rank, world-size, dist-backend and dist-url are required arguments for distributed_dataparallel"
 
-    run_benchmarking(net, batch_size, iterations, run_fp16, dataparallel, distributed_dataparallel, device_ids, distributed_parameters)
+    run_benchmarking_wrapper(net, batch_size, iterations, run_fp16, dataparallel, distributed_dataparallel, device_ids, distributed_parameters)
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser()
