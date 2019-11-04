@@ -11,7 +11,7 @@ Possible network names are: `alexnet`, `densenet121`, `inception_v3`, `resnet50`
 
 Default are 10 training iterations, `fp16` off (i.e., 0), and a batch size of 64.
 
---distributed_dataparallel will spawn multiple sub-processes and adjust world_size and rank accordingly. Py3.6 ONLY.
+`--distributed_dataparallel` will spawn multiple sub-processes and adjust world_size and rank accordingly. Py3.6 ONLY.
 
 ### Performance tuning
 If performance on a specific card and/or model is found to be lacking, typically some gains can be made by tuning MIOpen. For this, `export MIOPEN_FIND_ENFORCE=3` prior to running the model. This will take some time if untuned configurations are encountered and write to a local performance database. More information on this can be found in the [MIOpen documentation](https://rocmsoftwareplatform.github.io/MIOpen/doc/html/perfdatabase.html).
