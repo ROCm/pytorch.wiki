@@ -2,7 +2,7 @@
 
 This is a quick guide to setup PyTorch with ROCm support inside a docker container.  Assumes a .deb based system. See [ROCm install](https://rocm.github.io/ROCmInstall.html) for supported operating systems and general information on the ROCm software stack.
 
-A ROCm install version 2.7 is required currently.
+A ROCm install version 2.9 is required currently.
 
 1) **Install or update rock-dkms on the host system:**<br>
 `sudo apt-get install rock-dkms`<br>
@@ -13,7 +13,8 @@ or<br>
 ### Recommended: Install using published PyTorch ROCm docker image
 
 2) **Obtain docker image:**<br>
-`docker pull rocm/pytorch:rocm2.7_ubuntu16.04`
+`docker pull rocm/pytorch:rocm2.9_ubuntu16.04_py3.6` or
+`docker pull rocm/pytorch:rocm2.9_ubuntu16.04_py3.6_pytorch`
 
 3) **Clone PyTorch repository on the host:**<br>
  `cd ~`<br>
@@ -22,7 +23,7 @@ or<br>
  `git submodule update --init --recursive`<br>
 
 4) **Start a docker container using the downloaded image:**<br>
-`sudo docker run -it -v $HOME:/data --privileged --rm --device=/dev/kfd --device=/dev/dri --group-add video rocm/pytorch:rocm2.7_ubuntu16.04`<br>
+`sudo docker run -it -v $HOME:/data --privileged --rm --device=/dev/kfd --device=/dev/dri --group-add video rocm/pytorch:rocm2.9_ubuntu16.04_py3.6`<br>
 Note: This will mount your host home directory on `/data` in the container.
 
 5) **Change to previous PyTorch checkout from within the running docker:**<br>
@@ -53,7 +54,7 @@ Individual test sets can be run with <br>
 
 3) **Build PyTorch docker image:**<br>
 `cd pytorch/docker/caffe2/jenkins`<br>
-`./build.sh py2-clang7-rocmdeb-ubuntu16.04`<br>
+`./build.sh py3.6-clang7-rocmdeb-ubuntu16.04`<br>
 This should complete with a message "Successfully built <image_id>"<br>
 Note here that other software versions may be chosen, such setups are currently not tested though!
 
