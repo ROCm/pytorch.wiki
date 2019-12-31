@@ -125,7 +125,7 @@ Note: We've received a report that as of ROCm 2.6, the host system must have gcc
 
 1) **Install ROCm and ROCm dependencies on host**<br>
    Follow instructions in [ROCm install documentation](https://rocm.github.io/ROCmInstall.html). In particular, the following packages must be installed:<br>
-  `rock-dkms rocm-dev rocm-libs miopen-hip hipsparse rocthrust hipcub rccl`
+  `rock-dkms rocm-dev rocm-libs miopen-hip hipsparse rocthrust hipcub rccl roctracer-dev`
 
 2) **Install PyTorch package requirements:**<br>
    Using the package manager of your distribution (`apt` or `yum`) install `git python-pip libopenblas-dev cmake libnuma-dev autoconf build-essential ca-certificates curl libgoogle-glog-dev libhiredis-dev libiomp-dev libleveldb-dev liblmdb-dev libopencv-dev  libpthread-stubs0-dev libsnappy-dev sudo vim libprotobuf-dev protobuf-compiler`.<br>
@@ -140,6 +140,8 @@ Note: We've received a report that as of ROCm 2.6, the host system must have gcc
     `sed -i 's/find_dependency(hip)/find_dependency(HIP)/g' /opt/rocm/rocfft/lib/cmake/rocfft/rocfft-config.cmake`<br>
     `sed -i 's/find_dependency(hip)/find_dependency(HIP)/g' /opt/rocm/miopen/lib/cmake/miopen/miopen-config.cmake`<br>
     `sed -i 's/find_dependency(hip)/find_dependency(HIP)/g' /opt/rocm/rocblas/lib/cmake/rocblas/rocblas-config.cmake`<br>
+    `sed -i 's/find_dependency(hip)/find_dependency(HIP)/g' /opt/rocm/rccl/lib/cmake/rccl/rccl-config.cmake`<br>
+    `sed -i 's/find_dependency(hip)/find_dependency(HIP)/g' /opt/rocm/hipsparse/lib/cmake/hipsparse/hipsparse-config.cmake`<br>
 
 5) **Clone pytorch master:**<br>
    `cd ~`<br>
