@@ -7,7 +7,7 @@ A ROCm install version 3.5.1 is required currently.
 1) **Follow the instructions from ROCm installation page to install the baseline ROCm driver**<br>
 https://rocmdocs.amd.com/en/latest/Installation_Guide/Installation-Guide.html
 
-### Recommended: Pull and use the published PyTorch ROCm docker image
+### Option1 (Recommended) : Pull and use the published PyTorch ROCm docker image
 2) **Pull the latest public PyTorch docker container**
 
 This option provides a docker image which has PyTorch ROCm installed. Users can launch the docker container and train/run deep learning models directly. This docker image will run on both gfx900(Vega10-type GPU - MI25, Vega56, Vega64,...) and gfx906(Vega20-type GPU - MI50, MI60)
