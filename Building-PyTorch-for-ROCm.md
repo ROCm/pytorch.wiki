@@ -1,4 +1,4 @@
-### General remarks
+## General remarks
 
 This is a quick guide to setup PyTorch with ROCm support inside a docker container.  Assumes a .deb based system. See [ROCm install](https://rocm.github.io/ROCmInstall.html) for supported operating systems and general information on the ROCm software stack.
 
@@ -7,8 +7,9 @@ A ROCm install version 3.5.1 is required currently.
 1) **Follow the instructions from ROCm installation page to install the baseline ROCm driver**<br>
 https://rocmdocs.amd.com/en/latest/Installation_Guide/Installation-Guide.html
 
-### Option1 (Recommended) : Pull and use the published PyTorch ROCm docker image
-2) **Pull the latest public PyTorch docker container**
+## Option1 (Recommended) : Use docker image with PyTorch installed
+
+**Pull the latest public PyTorch docker container**
 
 This option provides a docker image which has PyTorch ROCm installed. Users can launch the docker container and train/run deep learning models directly. This docker image will run on both gfx900(Vega10-type GPU - MI25, Vega56, Vega64,...) and gfx906(Vega20-type GPU - MI50, MI60)
 
@@ -16,7 +17,7 @@ This option provides a docker image which has PyTorch ROCm installed. Users can 
 This will automatically download the image if it does not exist on the host. You can also pass `-v` argument to mount any data directories on to the container.
 
 
-### Option 2: Install using published PyTorch ROCm docker image
+## Option 2: Install using published PyTorch ROCm docker image
 2) **Obtain docker image:**<br>
 `docker pull rocm/pytorch:latest-base` or
 `docker pull rocm/pytorch:latest-pytorch`
@@ -49,7 +50,7 @@ Individual test sets can be run with <br>
 8) **Commit the container to preserve the pytorch install (from the host):**<br>
    `sudo docker commit <container_id> -m 'pytorch installed'`<br>
 
-### Option 3: Install using PyTorch upstream docker file
+## Option 3: Install using PyTorch upstream docker file
 
 2) **Clone PyTorch repository on the host:**<br>
  `cd ~`<br>
@@ -84,7 +85,7 @@ Individual test sets can be run with <br>
 8) **Commit the container to preserve the pytorch install (from the host):**<br>
    `sudo docker commit <container_id> -m 'pytorch installed'`<br>
 
-### Option 4: Install using minimal ROCm docker file
+## Option 4: Install using minimal ROCm docker file
 
 2) **Download pytorch dockerfile:**<br>
 [Dockerfile](Dockerfile)
@@ -124,7 +125,7 @@ Individual test sets can be run with <br>
 9) **Commit the container to preserve the pytorch install (from the host):**<br>
    `sudo docker commit <container_id> -m 'pytorch installed'`<br>
 
-### Try PyTorch examples
+## Try PyTorch examples
 1) **Clone the PyTorch examples repository:**<br>
    `git clone https://github.com/pytorch/examples.git`
 
