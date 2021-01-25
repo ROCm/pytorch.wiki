@@ -2,25 +2,23 @@
 
 This is a quick guide to setup PyTorch with ROCm support inside a docker container.  Assumes a .deb based system. See [ROCm install](https://rocm.github.io/ROCmInstall.html) for supported operating systems and general information on the ROCm software stack.
 
-A ROCm install version 3.5.1 is required currently.
+An install of the latest released ROCm version is recommended.
 
 1) **Follow the instructions from ROCm installation page to install the baseline ROCm driver**<br>
 https://rocmdocs.amd.com/en/latest/Installation_Guide/Installation-Guide.html
 
-## Option1 (Recommended) : Use docker image with PyTorch installed
+## Option1 (Recommended) : Use docker image with PyTorch pre-installed
 
 **Pull the latest public PyTorch docker container**
 
-This option provides a docker image which has PyTorch ROCm installed. Users can launch the docker container and train/run deep learning models directly. This docker image will run on both gfx900(Vega10-type GPU - MI25, Vega56, Vega64,...) and gfx906(Vega20-type GPU - MI50, MI60)
+This option provides a docker image which has PyTorch ROCm installed. Users can launch the docker container and train/run deep learning models directly. This docker image will run on both gfx900 (Vega10-type GPU - MI25, Vega56, Vega64,...), gfx906 (Vega20-type GPU - MI50, MI60) and gfx908 (MI100)
 
 `docker run -it --network=host --device=/dev/kfd --device=/dev/dri --group-add video --ipc=host --shm-size 8G rocm/pytorch:latest`<br>
 This will automatically download the image if it does not exist on the host. You can also pass `-v` argument to mount any data directories on to the container.
 
-
 ## Option 2: Install using published PyTorch ROCm docker image
 2) **Obtain docker image:**<br>
-`docker pull rocm/pytorch:latest-base` or
-`docker pull rocm/pytorch:latest-pytorch`
+`docker pull rocm/pytorch:latest-base`
 
 3) **Clone PyTorch repository on the host:**<br>
  `cd ~`<br>
@@ -36,7 +34,7 @@ Note: This will mount your host home directory on `/data` in the container.
 `cd /data/pytorch`
 
 6) **Build PyTorch for ROCm:**<br>
-By default, PyTorch will build for gfx803, gfx900, and gfx906 simultaneously (to see which AMD uarch you have, run `/opt/rocm/bin/rocm_agent_enumerator`, gfx900 are Vega10-type GPUs (MI25, Vega56, Vega64, ...) and work best). If you want to compile only for your uarch, `export PYTORCH_ROCM_ARCH=gfx900` to gfx803, gfx900, or gfx906. Then build with<br>
+By default, PyTorch will build for gfx803, gfx900, gfx906 and gfx908 simultaneously (to see which AMD uarch you have, run `/opt/rocm/bin/rocm_agent_enumerator` (might need to install `rocminfo` package)). If you want to compile only for your uarch, `export PYTORCH_ROCM_ARCH=<uarch>` to gfx803, gfx900, gfx906 or gfx908. Then build with<br>
   `.jenkins/pytorch/build.sh`<br>
   This will first hipify the PyTorch sources and then compile, needing 16 GB of RAM to be available to the docker image.
 
