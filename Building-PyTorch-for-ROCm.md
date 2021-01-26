@@ -57,8 +57,8 @@ Individual test sets can be run with <br>
  `git submodule update --init --recursive`<br>
 
 3) **Build PyTorch docker image:**<br>
-`cd pytorch/docker/caffe2/jenkins`<br>
-`./build.sh py3.6-clang7-rocmdeb-ubuntu18.04`<br>
+`cd .circleci/docker`<br>
+`./build.sh pytorch-linux-bionic-rocm<version>-py3.6` (eg. `./build.sh pytorch-linux-bionic-rocm3.10-py3.6`)<br>
 This should complete with a message "Successfully built <image_id>"<br>
 Note here that other software versions may be chosen, such setups are currently not tested though!
 
@@ -70,8 +70,9 @@ Note: This will mount your host home directory on `/data` in the container.
 `cd /data/pytorch`
 
 6) **Build PyTorch for ROCm:**<br>
-By default, PyTorch will build for gfx803, gfx900, and gfx906 simultaneously (to see which AMD uarch you have, run `/opt/rocm/bin/rocm_agent_enumerator`, gfx900 are Vega10-type GPUs (MI25, Vega56, Vega64, ...) and work best). If you want to compile only for your uarch, `export PYTORCH_ROCM_ARCH=gfx900` to gfx803, gfx900, or gfx906. Then build with<br>  `.jenkins/pytorch/build.sh`<br>
-  This will first hipify the PyTorch sources and then compile using several concurrent jobs, needing 16 GB of RAM to be available to the docker image.
+By default, PyTorch will build for gfx803, gfx900, gfx906 and gfx908 simultaneously (to see which AMD uarch you have, run `/opt/rocm/bin/rocm_agent_enumerator` (might need to install `rocminfo` package)). If you want to compile only for your uarch, `export PYTORCH_ROCM_ARCH=<uarch>` to gfx803, gfx900, gfx906 or gfx908. Then build with<br>
+  `.jenkins/pytorch/build.sh`<br>
+  This will first hipify the PyTorch sources and then compile, needing 16 GB of RAM to be available to the docker image.
 
 7) **Confirm working installation:**<br>
    `.jenkins/pytorch/test.sh` <br>
