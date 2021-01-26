@@ -21,16 +21,23 @@ This will automatically download the image if it does not exist on the host. You
 
 
 ## Option 2: Install Caffe2 using Caffe2 ROCm base docker image.
-1) **Clone PyTorch repository on the host:**<br>
+2) **Obtain docker image:**<br>
+`docker pull rocm/pytorch:latest-base`
+
+3) **Clone PyTorch repository on the host:**<br>
  `cd ~`<br>
- `git clone --recurse-submodules https://github.com/pytorch/pytorch.git`<br>
+ `git clone https://github.com/pytorch/pytorch.git`<br>
  `cd pytorch`<br>
  `git submodule update --init --recursive`<br>
-2) **Launch the docker container**<br>
-`docker pull rocm/pytorch:rocm2.9_ubuntu18.04_py3.6`<br>
-`docker run -it --network=host --device=/dev/kfd --device=/dev/dri --group-add video -v $PWD:/pytorch rocm/pytorch:rocm2.9_ubuntu18.04_py3.6`<br>
-3) **Build Caffe2 from source**<br>
-`cd /pytorch`<br>
+
+4) **Start a docker container using the downloaded image:**<br>
+`sudo docker run -it -v $HOME:/data --privileged --device=/dev/kfd --device=/dev/dri --group-add video --ipc=host --shm-size 8G rocm/pytorch:latest-base`<br>
+Note: This will mount your host home directory on `/data` in the container.
+
+5) **Change to previous PyTorch checkout from within the running docker:**<br>
+`cd /data/pytorch`
+
+6) **Build Caffe2 for ROCm:**<br>
 `.jenkins/caffe2/build.sh`<br>
 
 ## Test the Caffe2 Installation
@@ -39,7 +46,7 @@ To validate Caffe2 installation, run
 `cd ~ && python -c 'from caffe2.python import core' 2>/dev/null && echo "Success" || echo "Failure"`<br>
 
 2) **Running unit tests in Caffe2**<br>
-`cd /pytorch`<br>
+Run the following command from pytorch home directory:
 `.jenkins/caffe2/test.sh`<br>
 
 ## Run benchmarks
@@ -47,22 +54,22 @@ Caffe2 benchmarking script supports the following networks *MLP, AlexNet, OverFe
 
 To run benchmarks for networks MLP, AlexNet, OverFeat, VGGA, Inception run the command from pytorch home directory replacing `<name_of_the_network>` with one of the networks. 
 
-`python caffe2/python/convnet_benchmarks.py --batch_size 64 --model <name_of_the_network> --engine MIOPEN`<br>
+`python3 caffe2/python/convnet_benchmarks.py --batch_size 64 --model <name_of_the_network> --engine MIOPEN`<br>
 
 ## Running example scripts
 Please refer to the example scripts in `caffe2/python/examples`. It currently has `resnet50_trainer.py` which can run ResNet's, ResNeXt's with various layer, groups, depth configurations and `char_rnn.py` which uses RNNs to do character level prediction.
 ### Example 1 - ResNet-50 training
 1) **Training using synthetic data**<br> 
-`python caffe2/python/examples/resnet50_trainer.py --train_data null --batch_size 64 --epoch_size 6400 --num_epochs 2 --num_gpus 1` 
+`python3 caffe2/python/examples/resnet50_trainer.py --train_data null --batch_size 64 --epoch_size 6400 --num_epochs 2 --num_gpus 1` 
 2) **Training using imagenet:** The training script expects imagenet data to be in lmdb format for training and validation data sets whose paths needs to passed to `train_data` and `test_data` arguments respectively.<br>
-`python caffe2/python/examples/resnet50_trainer.py --train_data <path_to_train_lmdb_dir> --test_data <path_to_val_lmdb_dir> --batch_size 64 --epoch_size 1281167 --num_epochs 91 --num_gpus 1`<br>
+`python3 caffe2/python/examples/resnet50_trainer.py --train_data <path_to_train_lmdb_dir> --test_data <path_to_val_lmdb_dir> --batch_size 64 --epoch_size 1281167 --num_epochs 91 --num_gpus 1`<br>
 Please tune batch_size, epoch_size, num_epochs, num_gpus arguments according to your requirement.
 
 ### Example 2 - ResNeXt-101 training
 1) **Training using synthetic data**<br> 
-`python caffe2/python/examples/resnet50_trainer.py --resnext_num_groups 32 --resnext_width_per_group 4 --num_layers 101 --train_data null --batch_size 64 --epoch_size 6400 --num_epochs 2 --num_gpus 1` 
+`python3 caffe2/python/examples/resnet50_trainer.py --resnext_num_groups 32 --resnext_width_per_group 4 --num_layers 101 --train_data null --batch_size 64 --epoch_size 6400 --num_epochs 2 --num_gpus 1` 
 2) **Training using imagenet:** The training script expects imagenet data to be in lmdb format for training and validation data sets whose paths needs to passed to `train_data` and `test_data` arguments respectively.<br>
-`python caffe2/python/examples/resnet50_trainer.py --resnext_num_groups 32 --resnext_width_per_group 4 --num_layers 101 --train_data <path_to_train_lmdb_dir> --test_data <path_to_val_lmdb_dir> --batch_size 64 --epoch_size 1281166 --num_epochs 91 --num_gpus 1`<br>
+`python3 caffe2/python/examples/resnet50_trainer.py --resnext_num_groups 32 --resnext_width_per_group 4 --num_layers 101 --train_data <path_to_train_lmdb_dir> --test_data <path_to_val_lmdb_dir> --batch_size 64 --epoch_size 1281166 --num_epochs 91 --num_gpus 1`<br>
 Please tune batch_size, epoch_size, num_epochs, num_gpus arguments according to your requirement.
 
 ## Building own docker images
