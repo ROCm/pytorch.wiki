@@ -1,19 +1,26 @@
 ## General Remarks
-This is a quick guide to setup Caffe2 with ROCm support inside docker container and run on AMD GPUs. Caffe2 with ROCm support offers complete functionality on a single GPU achieving great performance on AMD GPUs using both native ROCm libraries and custom hip kernels. This requires your host system to have ROCm 3.5 drivers installed. Please refer to [ROCm install](https://github.com/RadeonOpenCompute/ROCm/blob/master/README.md#installing-from-amd-rocm-repositories) to install ROCm software stack. If your host system doesn't have docker installed, please refer to [docker install](https://docs.docker.com/install/linux/docker-ce/ubuntu/#install-docker-ce). It is recommended to add the user to the docker group to run docker as a non-root user, please refer [here](https://docs.docker.com/install/linux/linux-postinstall/).
+This is a quick guide to setup Caffe2 with ROCm support inside docker container and run on AMD GPUs. Caffe2 with ROCm support offers complete functionality on a single GPU achieving great performance on AMD GPUs using both native ROCm libraries and custom hip kernels. Please refer to [ROCm install](https://github.com/RadeonOpenCompute/ROCm/blob/master/README.md#installing-from-amd-rocm-repositories) to install ROCm software stack. If your host system doesn't have docker installed, please refer to [docker install](https://docs.docker.com/install/linux/docker-ce/ubuntu/#install-docker-ce). It is recommended to add the user to the docker group to run docker as a non-root user, please refer [here](https://docs.docker.com/install/linux/linux-postinstall/).
 
-This guide provides two options to run Caffe2.
-1. Launch the docker container using a docker image with Caffe2 installed.
-2. Build Caffe2 from source inside a Caffe2 ROCm docker image.
+An install of the latest released ROCm version is recommended.
 
-## Option 1 (Recommended) : Use docker image with Caffe2 installed
-This option provides a docker image which has Caffe2 installed. Users can launch the docker container and train/run deep learning models directly. This docker image will run on both gfx900(Vega10-type GPU - MI25, Vega56, Vega64,...) and gfx906(Vega20-type GPU - MI50, MI60)
+1) **Follow the instructions from ROCm installation page to install the baseline ROCm driver**<br>
+https://rocmdocs.amd.com/en/latest/Installation_Guide/Installation-Guide.html
 
-**Launch the docker container with caffe2 installed**<br>
-`docker run -it --network=host --device=/dev/kfd --device=/dev/dri --group-add video --ipc=host --shm-size 8G rocm/pytorch:latest-caffe2`<br>
+## Option 1 (Recommended) : Use docker image with Caffe2 pre-installed
+
+2) **Pull the latest public Caffe2 docker image:**<br>
+`docker pull rocm/pytorch:<tag>`
+
+where `tag` is from one of [these docker images](https://hub.docker.com/r/rocm/pytorch/tags?page=1&ordering=last_updated&name=_caffe2).
+
+This option provides a docker image which has Caffe2 pre-installed. Users can launch the docker container and train/run deep learning models directly. This docker image will run on both gfx900 (Vega10-type GPU - MI25, Vega56, Vega64,...), gfx906 (Vega20-type GPU - MI50, MI60) and gfx908 (MI100).
+
+3) **Start a docker container using the downloaded image:**<br>
+`sudo docker run -it --privileged --device=/dev/kfd --device=/dev/dri --group-add video --ipc=host --shm-size 8G rocm/pytorch:<tag>`<br>
 This will automatically download the image if it does not exist on the host. You can also pass `-v` argument to mount any data directories on to the container.
 
 
-## Option 2: Install using Caffe2 ROCm docker image.
+## Option 2: Install Caffe2 using Caffe2 ROCm base docker image.
 1) **Clone PyTorch repository on the host:**<br>
  `cd ~`<br>
  `git clone --recurse-submodules https://github.com/pytorch/pytorch.git`<br>
