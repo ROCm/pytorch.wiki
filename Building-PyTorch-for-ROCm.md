@@ -16,7 +16,7 @@ This option provides a docker image which has PyTorch ROCm installed. Users can 
 `docker run -it --network=host --device=/dev/kfd --device=/dev/dri --group-add video --ipc=host --shm-size 8G rocm/pytorch:latest`<br>
 This will automatically download the image if it does not exist on the host. You can also pass `-v` argument to mount any data directories on to the container.
 
-## Option 2: Install PyTorch using base docker image
+## Option 2: Install PyTorch using PyTorch ROCm base docker image
 2) **Obtain docker image:**<br>
 `docker pull rocm/pytorch:latest-base`
 
