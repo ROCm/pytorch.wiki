@@ -12,7 +12,9 @@ https://rocmdocs.amd.com/en/latest/Installation_Guide/Installation-Guide.html
 2) **Pull the latest public PyTorch docker image:**<br>
 `docker pull rocm/pytorch:latest`
 
-This option provides a docker image which has PyTorch ROCm installed. Users can launch the docker container and train/run deep learning models directly. This docker image will run on both gfx900 (Vega10-type GPU - MI25, Vega56, Vega64,...), gfx906 (Vega20-type GPU - MI50, MI60) and gfx908 (MI100)
+Optionally, you can use one of [these docker images](https://hub.docker.com/r/rocm/pytorch/tags?page=1&ordering=last_updated&name=_pytorch).
+
+This option provides a docker image which has PyTorch pre-installed. Users can launch the docker container and train/run deep learning models directly. This docker image will run on both gfx900 (Vega10-type GPU - MI25, Vega56, Vega64,...), gfx906 (Vega20-type GPU - MI50, MI60) and gfx908 (MI100)
 
 3) **Start a docker container using the downloaded image:**<br>
 `sudo docker run -it --privileged --device=/dev/kfd --device=/dev/dri --group-add video --ipc=host --shm-size 8G rocm/pytorch:latest`<br>
