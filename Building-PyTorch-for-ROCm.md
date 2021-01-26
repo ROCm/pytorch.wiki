@@ -42,16 +42,6 @@ By default, PyTorch will build for gfx803, gfx900, gfx906 and gfx908 simultaneou
   `.jenkins/pytorch/build.sh`<br>
   This will first hipify the PyTorch sources and then compile, needing 16 GB of RAM to be available to the docker image.
 
-7) **Confirm working installation:**<br>
-   `.jenkins/pytorch/test.sh` <br>
-runs all CI unit tests and skips as appropriate on your system based on ROCm and, e.g., single or multi GPU configuration. No tests will fail if the compilation and installation is correct. Additionally, this step will install torchvision which most PyTorch script use to load models. E.g., running the PyTorch examples requires torchvision. <br>
-Individual test sets can be run with <br>
-   `PYTORCH_TEST_WITH_ROCM=1 python test/test_nn.py --verbose`<br>
-   Where `test_nn.py` can be replaced with any other test set.
-
-8) **Commit the container to preserve the pytorch install (from the host):**<br>
-   `sudo docker commit <container_id> -m 'pytorch installed'`<br>
-
 ## Option 3: Install using PyTorch upstream docker file
 
 2) **Clone PyTorch repository on the host:**<br>
@@ -70,7 +60,21 @@ Note here that other software versions may be chosen, such setups are currently 
 `sudo docker run -it -v $HOME:/data --privileged --device=/dev/kfd --device=/dev/dri --group-add video --ipc=host --shm-size 8G <image_id>`<br>
 Note: This will mount your host home directory on `/data` in the container.
 
-Follow steps 5-8 for Option 2 from here on.
+Follow steps 5-6 for Option 2 from here on.
+
+## Test the PyTorch installation
+
+To validate PyTorch installation, run:
+1) **Test Command**<br>
+`cd ~ & python3 -c 'import torch' 2>/dev/null && echo "Success" || echo "Failure"`<br>
+
+2) **Running unit tests in PyTorch**<br>
+Run the following command from pytorch home directory:<br>
+`.jenkins/pytorch/test.sh`<br>
+This runs all CI unit tests and skips as appropriate on your system based on ROCm and, e.g., single or multi GPU configuration. No tests will fail if the compilation and installation is correct. Additionally, this step will install torchvision which most PyTorch scripts use to load models. E.g., running the PyTorch examples requires torchvision. <br>
+Individual test sets can be run with:<br>
+`PYTORCH_TEST_WITH_ROCM=1 python test/test_nn.py --verbose`<br>
+where `test_nn.py` can be replaced with any other test set.
 
 
 ## Try PyTorch examples
