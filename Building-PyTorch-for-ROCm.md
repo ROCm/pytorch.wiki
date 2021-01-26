@@ -76,8 +76,8 @@ Follow steps 5-8 for Option 2 from here on.
 2) **Run individual example: MNIST**<br>
    `cd examples/mnist`<br>
    Follow instructions in `README.md`, in this case:<br>
-   `pip install -r requirements.txt`
-   `python main.py`
+   `pip3 install -r requirements.txt`<br>
+   `python3 main.py`
 3) **Run individual example: Try ImageNet training** <br>
    `cd ../imagenet`<br>
    Follow instructions in `README.md`.
