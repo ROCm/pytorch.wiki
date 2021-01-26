@@ -64,7 +64,7 @@ Follow steps 5-6 for Option 2 from here on.
 ## Test the Caffe2 Installation
 To validate Caffe2 installation, run 
 1) **Test Command**<br>
-`cd ~ && python -c 'from caffe2.python import core' 2>/dev/null && echo "Success" || echo "Failure"`<br>
+`cd ~ && python3 -c 'from caffe2.python import core' 2>/dev/null && echo "Success" || echo "Failure"`<br>
 
 2) **Running unit tests in Caffe2**<br>
 Run the following command from pytorch home directory:
