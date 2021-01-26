@@ -7,7 +7,7 @@ An install of the latest released ROCm version is recommended.
 1) **Follow the instructions from ROCm installation page to install the baseline ROCm driver**<br>
 https://rocmdocs.amd.com/en/latest/Installation_Guide/Installation-Guide.html
 
-## Option1 (Recommended) : Use docker image with PyTorch pre-installed
+## Option 1 (Recommended) : Use docker image with PyTorch pre-installed
 
 **Pull the latest public PyTorch docker container**
 
