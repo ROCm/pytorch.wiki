@@ -73,7 +73,7 @@ Run the following command from pytorch home directory:<br>
 `.jenkins/pytorch/test.sh`<br>
 This runs all CI unit tests and skips as appropriate on your system based on ROCm and, e.g., single or multi GPU configuration. No tests will fail if the compilation and installation is correct. Additionally, this step will install torchvision which most PyTorch scripts use to load models. E.g., running the PyTorch examples requires torchvision. <br>
 Individual test sets can be run with:<br>
-`PYTORCH_TEST_WITH_ROCM=1 python test/test_nn.py --verbose`<br>
+`PYTORCH_TEST_WITH_ROCM=1 python3 test/test_nn.py --verbose`<br>
 where `test_nn.py` can be replaced with any other test set.
 
 
