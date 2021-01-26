@@ -84,45 +84,6 @@ Individual test sets can be run with <br>
 8) **Commit the container to preserve the pytorch install (from the host):**<br>
    `sudo docker commit <container_id> -m 'pytorch installed'`<br>
 
-## Option 4: Install using minimal ROCm docker file
-
-2) **Download pytorch dockerfile:**<br>
-[Dockerfile](Dockerfile)
-
-3) **Build docker image:**<br>
-`cd pytorch_docker`<br>
-`sudo docker build .`<br>
-This should complete with a message "Successfully built <image_id>"
-
-4) **Start a docker container using the new image**:<br>
-`sudo docker run -it -v $HOME:/data --privileged --rm --device=/dev/kfd --device=/dev/dri --group-add video <image_id>`<br>
-Note: This will mount your host home directory on `/data` in the container.
-
-5) **Clone pytorch master (on to the host)**:<br>
-   `cd ~`<br>
-   `git clone https://github.com/pytorch/pytorch.git` or `git clone https://github.com/ROCmSoftwarePlatform/pytorch.git`<br>
-   `cd pytorch`<br>
-   `git submodule update --init --recursive`<br>
-
-6) **Run "hipify" to prepare source code (in the container)**:<br>
-   `cd /data/pytorch/`<br>
-   `python tools/amd_build/build_amd.py`<br>
-
-7) **Build and install pytorch:**<br>
-   By default, PyTorch will build for gfx803, gfx900, and gfx906 simultaneously (to see which AMD uarch you have, run `/opt/rocm/bin/rocm_agent_enumerator`, gfx900 are Vega10-type GPUs (MI25, Vega56, Vega64, ...) and work best). If you want to compile only for your uarch, `export PYTORCH_ROCM_ARCH=gfx900` to gfx803, gfx900, or gfx906. Then build with<br>
-   `USE_MKLDNN=0 USE_ROCM=1 MAX_JOBS=4 python setup.py install --user`<br>
-    Use`MAX_JOBS=n` to limit peak memory usage.  If building fails try falling back to fewer jobs. 4 jobs assume available 
-    main memory of 16 GB or larger.
-
-8) **Confirm working installation:**<br>
-   `.jenkins/pytorch/test.sh` <br>
-runs all CI unit tests and skips as appropriate on your system based on ROCm and, e.g., single or multi GPU configuration. No tests will fail if the compilation and installation is correct. Additionally, this step will install torchvision whih most PyTorch script use to load models. E.g., running the pytorch examples requires torchvision. <br>
-Individual test sets can be run with <br>
-   `PYTORCH_TEST_WITH_ROCM=1 python test/test_nn.py --verbose`<br>
-   Where `test_nn.py` can be replaced with any other test set.
-
-9) **Commit the container to preserve the pytorch install (from the host):**<br>
-   `sudo docker commit <container_id> -m 'pytorch installed'`<br>
 
 ## Try PyTorch examples
 1) **Clone the PyTorch examples repository:**<br>
