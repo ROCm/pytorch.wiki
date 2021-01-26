@@ -20,7 +20,8 @@ This option provides a docker image which has Caffe2 pre-installed. Users can la
 This will automatically download the image if it does not exist on the host. You can also pass `-v` argument to mount any data directories on to the container.
 
 
-## Option 2: Install Caffe2 using Caffe2 ROCm base docker image.
+## Option 2: Install Caffe2 using Caffe2 ROCm base docker image
+
 2) **Obtain docker image:**<br>
 `docker pull rocm/pytorch:latest-base`
 
@@ -39,6 +40,26 @@ Note: This will mount your host home directory on `/data` in the container.
 
 6) **Build Caffe2 for ROCm:**<br>
 `.jenkins/caffe2/build.sh`<br>
+
+## Option 3: Install Caffe2 using upstream docker file
+
+2) **Clone PyTorch repository on the host:**<br>
+ `cd ~`<br>
+ `git clone https://github.com/pytorch/pytorch.git`<br>
+ `cd pytorch`<br>
+ `git submodule update --init --recursive`<br>
+
+3) **Build PyTorch docker image:**<br>
+`cd .circleci/docker`<br>
+`./build.sh pytorch-linux-bionic-rocm<version>-py3.6` (eg. `./build.sh pytorch-linux-bionic-rocm3.10-py3.6`)<br>
+This should complete with a message "Successfully built <image_id>"<br>
+Note here that other software versions may be chosen, such setups are currently not tested though!
+
+4) **Start a docker container using the new image:**<br> 
+`sudo docker run -it -v $HOME:/data --privileged --device=/dev/kfd --device=/dev/dri --group-add video --ipc=host --shm-size 8G <image_id>`<br>
+Note: This will mount your host home directory on `/data` in the container.
+
+Follow steps 5-6 for Option 2 from here on.
 
 ## Test the Caffe2 Installation
 To validate Caffe2 installation, run 
@@ -71,9 +92,3 @@ Please tune batch_size, epoch_size, num_epochs, num_gpus arguments according to 
 2) **Training using imagenet:** The training script expects imagenet data to be in lmdb format for training and validation data sets whose paths needs to passed to `train_data` and `test_data` arguments respectively.<br>
 `python3 caffe2/python/examples/resnet50_trainer.py --resnext_num_groups 32 --resnext_width_per_group 4 --num_layers 101 --train_data <path_to_train_lmdb_dir> --test_data <path_to_val_lmdb_dir> --batch_size 64 --epoch_size 1281166 --num_epochs 91 --num_gpus 1`<br>
 Please tune batch_size, epoch_size, num_epochs, num_gpus arguments according to your requirement.
-
-## Building own docker images
-After cloning the pytorch repository, you can build your own Caffe2 ROCm docker image. Navigate to pytorch repo and run<br>
-`cd docker/caffe2/jenkins`<br>
-`./build.sh py3.6-clang7-rocmdeb-ubuntu16.04`<br>
-This should complete with a message "Successfully built <image_id>" which can then be used to install Caffe2 as in Option 2 above.
