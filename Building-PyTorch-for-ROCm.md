@@ -62,7 +62,11 @@ Individual test sets can be run with <br>
 This should complete with a message "Successfully built <image_id>"<br>
 Note here that other software versions may be chosen, such setups are currently not tested though!
 
-Follow steps 4-8 for Option 2 from here on.
+4) **Start a docker container using the new image:**<br># 
+`sudo docker run -it -v $HOME:/data --privileged --rm --device=/dev/kfd --device=/dev/dri --group-add video <image_id>`<br>
+Note: This will mount your host home directory on `/data` in the container.
+
+Follow steps 5-8 for Option 2 from here on.
 
 
 ## Try PyTorch examples
