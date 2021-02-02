@@ -25,20 +25,17 @@ This will automatically download the image if it does not exist on the host. You
 2) **Obtain docker image:**<br>
 `docker pull rocm/pytorch:latest-base`
 
-3) **Clone PyTorch repository on the host:**<br>
+3) **Start a docker container using the downloaded image:**<br>
+`docker run -it -v $HOME:/data --privileged --device=/dev/kfd --device=/dev/dri --group-add video --ipc=host --shm-size 8G rocm/pytorch:latest-base`<br>
+Note: This will mount your host home directory on `/data` in the container.
+
+4) **Clone PyTorch repository:**<br>
  `cd ~`<br>
  `git clone https://github.com/pytorch/pytorch.git caffe2`<br>
  `cd caffe2`<br>
  `git submodule update --init --recursive`<br>
 
-4) **Start a docker container using the downloaded image:**<br>
-`docker run -it -v $HOME:/data --privileged --device=/dev/kfd --device=/dev/dri --group-add video --ipc=host --shm-size 8G rocm/pytorch:latest-base`<br>
-Note: This will mount your host home directory on `/data` in the container.
-
-5) **Change to previous PyTorch checkout from within the running docker:**<br>
-`cd /data/caffe2`
-
-6) **Build Caffe2 for ROCm:**<br>
+5) **Build Caffe2 for ROCm:**<br>
 `.jenkins/caffe2/build.sh`<br>
 
 ## Option 3: Install Caffe2 using upstream docker file
@@ -59,7 +56,7 @@ Note here that other software versions may be chosen, such setups are currently 
 `docker run -it -v $HOME:/data --privileged --device=/dev/kfd --device=/dev/dri --group-add video --ipc=host --shm-size 8G <image_id>`<br>
 Note: This will mount your host home directory on `/data` in the container.
 
-Follow steps 5-6 for Option 2 from here on.
+Follow steps 4-5 for Option 2 from here on.
 
 ## Test the Caffe2 Installation
 To validate Caffe2 installation, run 
