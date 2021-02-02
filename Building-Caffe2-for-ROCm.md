@@ -27,8 +27,8 @@ This will automatically download the image if it does not exist on the host. You
 
 3) **Clone PyTorch repository on the host:**<br>
  `cd ~`<br>
- `git clone https://github.com/pytorch/pytorch.git`<br>
- `cd pytorch`<br>
+ `git clone https://github.com/pytorch/pytorch.git caffe2`<br>
+ `cd caffe2`<br>
  `git submodule update --init --recursive`<br>
 
 4) **Start a docker container using the downloaded image:**<br>
@@ -36,7 +36,7 @@ This will automatically download the image if it does not exist on the host. You
 Note: This will mount your host home directory on `/data` in the container.
 
 5) **Change to previous PyTorch checkout from within the running docker:**<br>
-`cd /data/pytorch`
+`cd /data/caffe2`
 
 6) **Build Caffe2 for ROCm:**<br>
 `.jenkins/caffe2/build.sh`<br>
@@ -45,8 +45,8 @@ Note: This will mount your host home directory on `/data` in the container.
 
 2) **Clone PyTorch repository on the host:**<br>
  `cd ~`<br>
- `git clone https://github.com/pytorch/pytorch.git`<br>
- `cd pytorch`<br>
+ `git clone https://github.com/pytorch/pytorch.git caffe2`<br>
+ `cd caffe2`<br>
  `git submodule update --init --recursive`<br>
 
 3) **Build PyTorch docker image:**<br>
