@@ -24,20 +24,17 @@ This will automatically download the image if it does not exist on the host. You
 2) **Obtain docker image:**<br>
 `docker pull rocm/pytorch:latest-base`
 
-3) **Clone PyTorch repository on the host:**<br>
+3) **Start a docker container using the downloaded image:**<br>
+`docker run -it -v $HOME:/data --privileged --device=/dev/kfd --device=/dev/dri --group-add video --ipc=host --shm-size 8G rocm/pytorch:latest-base`<br>
+Note: This will mount your host home directory on `/data` in the container.
+
+4) **Clone PyTorch repository:**<br>
  `cd ~`<br>
  `git clone https://github.com/pytorch/pytorch.git`<br>
  `cd pytorch`<br>
  `git submodule update --init --recursive`<br>
 
-4) **Start a docker container using the downloaded image:**<br>
-`docker run -it -v $HOME:/data --privileged --device=/dev/kfd --device=/dev/dri --group-add video --ipc=host --shm-size 8G rocm/pytorch:latest-base`<br>
-Note: This will mount your host home directory on `/data` in the container.
-
-5) **Change to previous PyTorch checkout from within the running docker:**<br>
-`cd /data/pytorch`
-
-6) **Build PyTorch for ROCm:**<br>
+5) **Build PyTorch for ROCm:**<br>
 By default, PyTorch will build for gfx803, gfx900, gfx906 and gfx908 simultaneously (to see which AMD uarch you have, run `/opt/rocm/bin/rocm_agent_enumerator` (might need to install `rocminfo` package)). If you want to compile only for your uarch, `export PYTORCH_ROCM_ARCH=<uarch>` to gfx803, gfx900, gfx906 or gfx908. Then build with<br>
   `.jenkins/pytorch/build.sh`<br>
   This will first hipify the PyTorch sources and then compile, needing 16 GB of RAM to be available to the docker image.
@@ -60,13 +57,13 @@ Note here that other software versions may be chosen, such setups are currently 
 `docker run -it -v $HOME:/data --privileged --device=/dev/kfd --device=/dev/dri --group-add video --ipc=host --shm-size 8G <image_id>`<br>
 Note: This will mount your host home directory on `/data` in the container.
 
-Follow steps 5-6 for Option 2 from here on.
+Follow steps 4-5 for Option 2 from here on.
 
 ## Test the PyTorch installation
 
 To validate PyTorch installation, run:
 1) **Test Command**<br>
-`cd ~ & python3 -c 'import torch' 2>/dev/null && echo "Success" || echo "Failure"`<br>
+`cd ~ && python3 -c 'import torch' 2>/dev/null && echo "Success" || echo "Failure"`<br>
 
 2) **Running unit tests in PyTorch**<br>
 Run the following command from pytorch home directory:<br>
