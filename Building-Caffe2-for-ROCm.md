@@ -50,7 +50,6 @@ Note: This will mount your host home directory on `/data` in the container.
 `cd .circleci/docker`<br>
 `./build.sh pytorch-linux-bionic-rocm<version>-py3.6` (eg. `./build.sh pytorch-linux-bionic-rocm3.10-py3.6`)<br>
 This should complete with a message "Successfully built <image_id>"<br>
-Note here that other software versions may be chosen, such setups are currently not tested though!
 
 4) **Start a docker container using the new image:**<br> 
 `docker run -it -v $HOME:/data --privileged --device=/dev/kfd --device=/dev/dri --group-add video --ipc=host --shm-size 8G <image_id>`<br>
