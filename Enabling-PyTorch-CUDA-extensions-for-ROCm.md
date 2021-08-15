@@ -1,7 +1,7 @@
 # Requirements:
 1. Extension should be built with setuptools ie. using a setup.py file.
 1. setup.py should use the torch.utils.cpp_extension.CUDAExtension class to build the extension.
-1. PyTorch version > 1.8 or newer than Dec 2 commit 5f62308.
+1. PyTorch version > 1.8 or newer than Dec 2 commit [5f62308](https://github.com/pytorch/pytorch/commit/5f62308).
 
 # How hipification works for PyTorch extensions:
 CUDAExtension uses "hipification" to translate CUDA sources to HIP so that they can be used with ROCm.
