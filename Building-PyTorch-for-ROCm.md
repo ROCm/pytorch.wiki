@@ -35,7 +35,7 @@ Note: This will mount your host home directory on `/data` in the container.
  `git submodule update --init --recursive`<br>
 
 5) **Build PyTorch for ROCm:**<br>
-By default, PyTorch will build for gfx803, gfx900, gfx906 and gfx908 simultaneously (to see which AMD uarch you have, run `/opt/rocm/bin/rocm_agent_enumerator` (might need to install `rocminfo` package)). If you want to compile only for your uarch, `export PYTORCH_ROCM_ARCH=<uarch>` to gfx803, gfx900, gfx906 or gfx908. Then build with<br>
+By default, PyTorch will build for gfx900, gfx906 and gfx908 simultaneously (to see which AMD uarch you have, run `/opt/rocm/bin/rocm_agent_enumerator` (might need to install `rocminfo` package)). If you want to compile only for your uarch, `export PYTORCH_ROCM_ARCH=<uarch>` to gfx900, gfx906 or gfx908. Then build with<br>
   `.jenkins/pytorch/build.sh`<br>
   This will first hipify the PyTorch sources and then compile, needing 16 GB of RAM to be available to the docker image.
 
