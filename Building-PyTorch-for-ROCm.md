@@ -76,8 +76,8 @@ Alternately, if you're looking to run a smaller set of PyTorch unit tests to san
 
 Similarly, you can run other individual test suites by replacing `test_nn.py` above with any other test set.
 
-3) **Running pytorch-micro-benchmarking**
-Another short and good way to test your PyTorch installation is by cloning https://github.com/ROCmSoftwarePlatform/pytorch-micro-benchmarking and running:
+3) **Running pytorch-micro-benchmarking**<br>
+Another short and good way to test your PyTorch installation is by cloning https://github.com/ROCmSoftwarePlatform/pytorch-micro-benchmarking and running:<br>
 `python3 micro_benchmarking_pytorch.py --network resnet50`
 
 ## Try PyTorch examples
