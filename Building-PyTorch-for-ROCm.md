@@ -14,7 +14,7 @@ https://rocmdocs.amd.com/en/latest/Installation_Guide/Installation-Guide.html
 
 Optionally, you can use one of [these docker images](https://hub.docker.com/r/rocm/pytorch/tags?page=1&ordering=last_updated&name=_pytorch).
 
-This option provides a docker image which has PyTorch pre-installed. Users can launch the docker container and train/run deep learning models directly. This docker image will run on both gfx900 (Vega10-type GPU - MI25, Vega56, Vega64,...), gfx906 (Vega20-type GPU - MI50, MI60) and gfx908 (MI100)
+This option provides a docker image which has PyTorch pre-installed. Users can launch the docker container and train/run deep learning models directly. This docker image will run on both gfx900 (Vega10-type GPU - MI25, Vega56, Vega64,...), gfx906 (Vega20-type GPU - MI50, MI60), gfx908 (MI100) and gfx90a (MI200).
 
 3) **Start a docker container using the downloaded image:**<br>
 `docker run -it --privileged --device=/dev/kfd --device=/dev/dri --group-add video --ipc=host --shm-size 8G rocm/pytorch:latest`<br>
@@ -35,7 +35,7 @@ Note: This will mount your host home directory on `/data` in the container.
  `git submodule update --init --recursive`<br>
 
 5) **Build PyTorch for ROCm:**<br>
-To compile pytorch for your uarch, `export PYTORCH_ROCM_ARCH=<uarch>` to the uarch(s) of interest eg. "gfx900"/"gfx906"/"gfx908" etc. If you wish to specify multiple uarchs, use a semicolon-separated list eg. `export PYTORCH_ROCM_ARCH="gfx906;gfx908"`. To see which AMD uarch you have, run `/opt/rocm/bin/rocm_agent_enumerator` (might need to install `rocminfo` package)).  Then build with<br>
+To compile pytorch for your uarch, `export PYTORCH_ROCM_ARCH=<uarch>` to the uarch(s) of interest eg. "gfx900"/"gfx906"/"gfx908" etc. If you wish to specify multiple uarchs, use a semicolon-separated list eg. `export PYTORCH_ROCM_ARCH="gfx906;gfx908;gfx90a;gfx1030"`. To see which AMD uarch you have, run `/opt/rocm/bin/rocm_agent_enumerator` (might need to install `rocminfo` package)).  Then build with<br>
   `.jenkins/pytorch/build.sh`<br>
   This will first hipify the PyTorch sources and then compile, needing 16 GB of RAM to be available to the docker image.
 
