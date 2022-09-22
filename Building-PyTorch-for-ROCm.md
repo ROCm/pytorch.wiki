@@ -58,6 +58,16 @@ Note: This will mount your host home directory on `/data` in the container.
 
 Follow steps 4-5 for Option 2 from here on.
 
+## Building PyTorch on ROCm on plain Ubuntu (without docker)
+
+A Shell script is provided to build PyTorch on ROCm, which only works on ROCm 5.0 and newer version.
+
+[Shell Script](files/BuildPyTorchOnPlainUbuntu.sh "PyTorch Build Script")
+
+A few environment variables may need to be updated in the script according to your specific system.
+
+This script has been tested in clean Ubuntu environments. If you have any existing packages, which may cause conflicts, you will have to resolve conflicts by yourself.
+
 ## Test the PyTorch installation
 
 To validate PyTorch installation, run:
