@@ -1,13 +1,17 @@
-## General remarks
+This is a quick guide to setup PyTorch with ROCm support.
 
-This is a quick guide to setup PyTorch with ROCm support inside a docker container.  Assumes a .deb based system. See [ROCm install](https://rocm.github.io/ROCmInstall.html) for supported operating systems and general information on the ROCm software stack. If your host system doesn't have docker installed, please refer to [docker install](https://docs.docker.com/install/linux/docker-ce/ubuntu/#install-docker-ce). It is recommended to add the user to the `docker` group to run docker as a non-root user, please refer [here](https://docs.docker.com/install/linux/linux-postinstall/).
+## Building PyTorch on ROCm on Ubuntu Docker
+
+### General remarks
+
+The following steps can be used to setup PyTorch with ROCm support inside a docker container. Assumes a .deb based system. See [ROCm install](https://rocm.github.io/ROCmInstall.html) for supported operating systems and general information on the ROCm software stack. If your host system doesn't have docker installed, please refer to [docker install](https://docs.docker.com/install/linux/docker-ce/ubuntu/#install-docker-ce). It is recommended to add the user to the `docker` group to run docker as a non-root user, please refer [here](https://docs.docker.com/install/linux/linux-postinstall/).
 
 An install of the latest released ROCm version is recommended.
 
 1) **Follow the instructions from ROCm installation page to install the baseline ROCm driver**<br>
 https://rocmdocs.amd.com/en/latest/Installation_Guide/Installation-Guide.html
 
-## Option 1 (Recommended) : Use docker image with PyTorch pre-installed
+### Option 1 (Recommended) : Use docker image with PyTorch pre-installed
 
 2) **Pull the latest public PyTorch docker image:**<br>
 `docker pull rocm/pytorch:latest`
@@ -20,7 +24,7 @@ This option provides a docker image which has PyTorch pre-installed. Users can l
 `docker run -it --privileged --device=/dev/kfd --device=/dev/dri --group-add video --ipc=host --shm-size 8G rocm/pytorch:latest`<br>
 This will automatically download the image if it does not exist on the host. You can also pass `-v` argument to mount any data directories on to the container.
 
-## Option 2: Install PyTorch using PyTorch ROCm base docker image
+### Option 2: Install PyTorch using PyTorch ROCm base docker image
 2) **Obtain docker image:**<br>
 `docker pull rocm/pytorch:latest-base`
 
@@ -39,7 +43,7 @@ To compile pytorch for your uarch, `export PYTORCH_ROCM_ARCH=<uarch>` to the uar
   `.jenkins/pytorch/build.sh`<br>
   This will first hipify the PyTorch sources and then compile, needing 16 GB of RAM to be available to the docker image.
 
-## Option 3: Install using PyTorch upstream docker file
+### Option 3: Install using PyTorch upstream docker file
 
 2) **Clone PyTorch repository on the host:**<br>
  `cd ~`<br>
@@ -60,13 +64,20 @@ Follow steps 4-5 for Option 2 from here on.
 
 ## Building PyTorch on ROCm on plain Ubuntu (without docker)
 
-A Shell script is provided to build PyTorch on ROCm, which only works on ROCm 5.0 and newer version.
+Step 1: install amdgpu-dkms
+
+Step 2: A Shell script is provided to build PyTorch on ROCm, which only works on ROCm 5.0 and newer version.
+
+NOTE: This script need to be run by a user that has sudo permission.
 
 [Shell Script](files/BuildPyTorchOnPlainUbuntu.sh "PyTorch Build Script")
 
-A few environment variables may need to be updated in the script according to your specific system.
+A few modifications might be needed for the script according to your specific system and config:
+1. Environment variables: please refer to comments titled 'Required Variables' and 'Optional Variables'.
+2. Repo and branch name: please refer to comment titled 'Git clone Pytorch from a branch'.
+3. AMDGPU mapping: please refer to comment titled 'Install rocm'.
 
-This script has been tested in clean Ubuntu environments. If you have any existing packages, which may cause conflicts, you will have to resolve conflicts by yourself.
+This script has been tested in clean Ubuntu environments. If you have any existing packages, which may cause conflicts, you will have to resolve conflicts accordingly.
 
 ## Test the PyTorch installation
 
