@@ -62,7 +62,7 @@ Note: This will mount your host home directory on `/data` in the container.
 
 Follow steps 4-5 for Option 2 from here on.
 
-## Building PyTorch on ROCm on plain Ubuntu (without docker)
+## Building PyTorch on ROCm on Ubuntu bare metal (without docker)
 
 Step 1: install amdgpu-dkms
 
@@ -70,7 +70,7 @@ Step 2: A Shell script is provided to build PyTorch on ROCm, which only works on
 
 NOTE: This script need to be run by a user that has sudo permission.
 
-[Shell Script](files/BuildPyTorchOnPlainUbuntu.sh "PyTorch Build Script")
+[PyTorch Build Script](files/BuildPyTorchOnPlainUbuntu.sh "PyTorch Build Script")
 
 A few modifications might be needed for the script according to your specific system and config:
 1. Environment variables: please refer to comments titled 'Required Variables' and 'Optional Variables'.
