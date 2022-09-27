@@ -83,14 +83,10 @@ fi
 rm install_vision.sh
 export INSTALLED_VISION=${VISION}
 
-# Install rocm
-# NOTE: Check if the AMDGPU mapping exists for your ROCm version in install_rocm.sh.
-# If not, please refer to ROCm installation instructions on https://docs.amd.com/ to 
-# determine AMDGPU version corresponding to your ROCm version and add it to the 
-# AMDGPU_VERSIONS map in install_rocm.sh.
-cp ./common/install_rocm.sh install_rocm.sh
-bash ./install_rocm.sh
-rm install_rocm.sh
+# Install magma
+cp ./common/install_rocm_magma.sh install_rocm_magma.sh
+bash ./install_rocm_magma.sh
+rm install_rocm_magma.sh
 export PATH=/opt/rocm/bin:$PATH
 export PATH=/opt/rocm/hcc/bin:$PATH
 export PATH=/opt/rocm/hip/bin:$PATH

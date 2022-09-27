@@ -19,7 +19,7 @@ https://rocmdocs.amd.com/en/latest/Installation_Guide/Installation-Guide.html
 Optionally, you can use one of [these docker images](https://hub.docker.com/r/rocm/pytorch/tags?page=1&ordering=last_updated&name=_pytorch).
 
 This option provides a docker image which has PyTorch pre-installed. Users can launch the docker container and train/run deep learning models directly. This docker image will run on both gfx900 (Vega10-type GPU - MI25, Vega56, Vega64,...), gfx906 (Vega20-type GPU - MI50, MI60), gfx908 (MI100) and gfx90a (MI200).
-
+(https://rocm.github.io/ROCmInstall.html) 
 3) **Start a docker container using the downloaded image:**<br>
 `docker run -it --privileged --device=/dev/kfd --device=/dev/dri --group-add video --ipc=host --shm-size 8G rocm/pytorch:latest`<br>
 This will automatically download the image if it does not exist on the host. You can also pass `-v` argument to mount any data directories on to the container.
@@ -64,7 +64,7 @@ Follow steps 4-5 for Option 2 from here on.
 
 ## Building PyTorch on ROCm on Ubuntu bare metal (without docker)
 
-Step 1: install amdgpu-dkms
+Step 1: Install ROCm following the page [AMD ROCm installation](https://docs.amd.com) and kernel-mode driver installation should be included.
 
 Step 2: A Shell script is provided to build PyTorch on ROCm, which only works on ROCm 5.0 and newer version.
 
