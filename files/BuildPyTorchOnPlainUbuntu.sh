@@ -103,5 +103,5 @@ bash ./install_cache.sh
 rm install_cache.sh
 
 # Build PyTorch
-cd /pytorch/
+cd ../..
 bash .jenkins/pytorch/build.sh
