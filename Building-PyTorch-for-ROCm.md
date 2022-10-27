@@ -70,7 +70,7 @@ Step 2: A Shell script is provided to build PyTorch on ROCm, which only works on
 
 NOTE: This script need to be run by a user that has sudo permission.
 
-[PyTorch Build Script](files/BuildPyTorchOnPlainUbuntu.sh "PyTorch Build Script")
+[PyTorch Build Script](files/BuildPyTorchOnPlainUbuntuAndCentOS.sh "PyTorch Build Script")
 
 A few modifications might be needed for the script according to your specific system and config:
 1. Environment variables: please refer to comments titled 'Required Variables' and 'Optional Variables'.
