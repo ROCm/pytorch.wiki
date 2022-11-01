@@ -62,7 +62,7 @@ Note: This will mount your host home directory on `/data` in the container.
 
 Follow steps 4-5 for Option 2 from here on.
 
-## Building PyTorch on ROCm on Ubuntu bare metal (without docker)
+## Building PyTorch on ROCm on Ubuntu or "CentOS Stream 9" bare metal (without docker)
 
 Step 1: Install ROCm following the page [AMD ROCm installation](https://docs.amd.com) and kernel-mode driver installation should be included.
 
