@@ -75,7 +75,6 @@ NOTE: This script need to be run by a user that has sudo permission.
 A few modifications might be needed for the script according to your specific system and config:
 1. Environment variables: please refer to comments titled 'Required Variables' and 'Optional Variables'.
 2. Repo and branch name: please refer to comment titled 'Git clone Pytorch from a branch'.
-3. AMDGPU mapping: please refer to comment titled 'Install rocm'.
 
 This script has been tested in clean Ubuntu environments. If you have any existing packages, which may cause conflicts, you will have to resolve conflicts accordingly.
 
