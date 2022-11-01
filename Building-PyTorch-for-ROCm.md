@@ -76,7 +76,7 @@ A few modifications might be needed for the script according to your specific sy
 1. Environment variables: please refer to comments titled 'Required Variables' and 'Optional Variables'.
 2. Repo and branch name: please refer to comment titled 'Git clone Pytorch from a branch'.
 
-This script has been tested in clean Ubuntu environments. If you have any existing packages, which may cause conflicts, you will have to resolve conflicts accordingly.
+This script has been tested in clean Ubuntu and CentOS Stream 9 environments. If you have any existing packages, which may cause conflicts, you will have to resolve conflicts accordingly.
 
 ## Test the PyTorch installation
 
