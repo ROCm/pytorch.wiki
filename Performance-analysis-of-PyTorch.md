@@ -1,1 +1,1 @@
-Moved to https://github.com/ROCmSoftwarePlatform/pytorch-micro-benchmarking.
+To run some micro-benchmarks using synthetic data to measure the performance of ROCm PyTorch, use the below repo: https://github.com/ROCmSoftwarePlatform/pytorch-micro-benchmarking
