@@ -6,6 +6,6 @@ Helper script: [install_kdb_files_for_pytorch_wheels.sh](https://raw.githubuserc
 
 Usage: <br/>
 After installing ROCm PyTorch wheels:
-1. [Optional] export GFX_ARCH=gfx90a
-2. [Optional] export ROCM_VERSION=5.5
-3. ./install_kdb_files_for_pytorch_wheels.sh
+1. [Optional] `export GFX_ARCH=gfx90a`
+2. [Optional] `export ROCM_VERSION=5.5`
+3. `./install_kdb_files_for_pytorch_wheels.sh`
