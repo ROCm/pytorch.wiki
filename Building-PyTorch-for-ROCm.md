@@ -78,8 +78,6 @@ A few modifications might be needed for the script according to your specific sy
 
 This script has been tested in clean Ubuntu and CentOS Stream 9 environments. If you have any existing packages, which may cause conflicts, you will have to resolve conflicts accordingly.
 
-A Sample Dockerfile is attached for reference, which show steps on a CentOS 7 environment
-
 ## Test the PyTorch installation
 
 To validate PyTorch installation, run:
