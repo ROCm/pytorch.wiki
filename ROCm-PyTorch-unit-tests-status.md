@@ -1,5 +1,5 @@
 Please refer to the PyTorch CI HUD here:
-https://hud.pytorch.org/hud/pytorch/pytorch/master/1?name_filter=rocm
+https://hud.pytorch.org/hud/pytorch/pytorch/main/1?name_filter=rocm
 
 That page lists all ROCm CI jobs, one per column, for each commit to the upstream master branch. The CI jobs of interest from unit test perspective are:
 Single-GPU unit tests:
