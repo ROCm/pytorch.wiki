@@ -40,7 +40,8 @@ Note: This will mount your host home directory on `/data` in the container.
 
 5) **Build PyTorch for ROCm:**<br>
 To compile pytorch for your uarch, `export PYTORCH_ROCM_ARCH=<uarch>` to the uarch(s) of interest eg. "gfx900"/"gfx906"/"gfx908" etc. If you wish to specify multiple uarchs, use a semicolon-separated list eg. `export PYTORCH_ROCM_ARCH="gfx906;gfx908;gfx90a;gfx1030"`. To see which AMD uarch you have, run `/opt/rocm/bin/rocm_agent_enumerator` (might need to install `rocminfo` package)).  Then build with<br>
-  `.jenkins/pytorch/build.sh`<br>
+  `.ci/pytorch/build.sh`<br>
+  Note: On older version of code try `.jenkins/pytorch/build.sh`.  
   This will first hipify the PyTorch sources and then compile, needing 16 GB of RAM to be available to the docker image.
 
 ### Option 3: Install using PyTorch upstream docker file
@@ -86,7 +87,7 @@ To validate PyTorch installation, run:
 
 2) **Running unit tests in PyTorch**<br>
 Run the following command from pytorch home directory:<br>
-`.jenkins/pytorch/test.sh`<br>
+`.ci/pytorch/test.sh`<br>
 This runs all CI unit tests and skips as appropriate on your system based on ROCm and, e.g., single or multi GPU configuration. No tests will fail if the compilation and installation is correct. Additionally, this step will install torchvision which most PyTorch scripts use to load models. E.g., running the PyTorch examples requires torchvision. This step takes 3+ hours to complete since it runs all PyTorch unit tests.<br>
 
 Alternately, if you're looking to run a smaller set of PyTorch unit tests to sanity check your PyTorch installation, you can run the following from the `test` subdirectory:<br>
