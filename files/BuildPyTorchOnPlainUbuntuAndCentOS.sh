@@ -2,17 +2,17 @@
 
 ##Required variables: adjust variable values according to the environments
 #For Ubuntu
-export ROCM_VERSION=5.2
-export ANACONDA_PYTHON_VERSION=3.7
+export ROCM_VERSION=5.4
+export ANACONDA_PYTHON_VERSION=3.8
 export UBUNTU_VERSION=20.04
-export BUILD_ENVIRONMENT=pytorch-linux-focal-rocm5.2-py3.7
+export BUILD_ENVIRONMENT=pytorch-linux-focal-rocm5.4-py3.8
 export DEBIAN_FRONTEND=noninteractive
 
 #For CentOS Stream 9
-#export ROCM_VERSION=5.3
+#export ROCM_VERSION=5.4
 #export ANACONDA_PYTHON_VERSION=3.9
 #export CENTOS_VERSION=9
-#export BUILD_ENVIRONMENT=pytorch-centos9-rocm5.3-py3.9
+#export BUILD_ENVIRONMENT=pytorch-centos9-rocm5.4-py3.9
 #export BASH_ENV=/etc/profile
 
 ##Optional variables
@@ -40,7 +40,7 @@ elif [[ "$os_value" == *centos* ]]; then
 fi
 
 #Git clone Pytorch from a branch
-git clone --recursive <PyTorch repo path> -b <branch name>
+git clone --recursive https://github.com/pytorch/pytorch -b main
 
 #Navigate to docker directory
 docker_dir="pytorch/.ci/docker"
