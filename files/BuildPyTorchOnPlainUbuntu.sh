@@ -1,4 +1,4 @@
-#!/bin/sh
+#!/bin/bash
 
 #Required variables: adjust variable values according to the environments
 export UBUNTU_VERSION=20.04
@@ -30,7 +30,12 @@ git clone --recursive <PyTorch repo path> -b <branch name>
 export DEBIAN_FRONTEND=noninteractive
 
 #Navigate to docker directory
-cd pytorch/.circleci/docker
+docker_dir="pytorch/.ci/docker"
+if [[ -d "${docker_dir}" ]]; then
+  cd ${docker_dir}
+else
+  cd pytorch/.circleci/docker
+fi
 
 #Modify install_conda.sh file
 sed -i 's/chown jenkins/#chown jenkins/g' ./common/install_conda.sh
@@ -104,4 +109,10 @@ rm install_cache.sh
 
 # Build PyTorch
 cd ../..
-bash .jenkins/pytorch/build.sh
+BUILD_FILE=".ci/pytorch/build.sh"
+if [[ -f "${BUILD_FILE}" ]]; then
+    bash ${BUILD_FILE}
+else
+    bash .jenkins/pytorch/build.sh
+fi
+
