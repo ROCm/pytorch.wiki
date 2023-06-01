@@ -53,7 +53,7 @@ To compile pytorch for your uarch, `export PYTORCH_ROCM_ARCH=<uarch>` to the uar
  `git submodule update --init --recursive`<br>
 
 3) **Build PyTorch docker image:**<br>
-`cd .circleci/docker`<br>
+`cd .ci/docker`<br>
 `./build.sh pytorch-linux-bionic-rocm<version>-py3.6` (eg. `./build.sh pytorch-linux-bionic-rocm3.10-py3.6`)<br>
 This should complete with a message "Successfully built <image_id>"<br>
 
