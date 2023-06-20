@@ -44,26 +44,12 @@ CUDAExtension(name='myExt',
               ...
 ```
 
-3. Add any ROCm library header paths in the include path using the include_dirs flag, if needed. Eg:
-
-```
-include_dirs=['csrc/includes']
-if is_rocm_pytorch:
-    include_dirs.extend(['/opt/rocm/include/rocrand', '/opt/rocm/include/hiprand'])
-else:
-    include_dirs.extend(['/usr/local/cuda/include'])
-CUDAExtension(name='myExt',
-              ...
-              include_dirs=include_dirs
-              ...
-```
-
 CUDAExtension will handle everything else under-the-hood, such as hipifying the extension source files and using the appropriate additional compiler flags needed for hipcc.
 
-4. However, in case you find that the hipification did not replace all CUDA terms with HIP equivalents, you might need to manually edit the source files to introduce some ifdef'd code for ROCm. Eg:
+3. However, in case you find that the hipification did not replace all CUDA terms with HIP equivalents, you might need to manually edit the source files to introduce some ifdef'd code for ROCm. Eg:
 
 ```
-#ifdef __HIP_PLATFORM_HCC__
+#ifdef __HIP_PLATFORM_AMD__
     rocblas_gemm_algo algo = rocblas_gemm_algo_standard;
 #else
     cublasGemmAlgo_t algo = CUBLAS_GEMM_DEFAULT;
