@@ -31,7 +31,7 @@ if TORCH_MAJOR > 1 or (TORCH_MAJOR == 1 and TORCH_MINOR >= 5):
      is_rocm_pytorch = True if ((torch.version.hip is not None) and (ROCM_HOME is not None)) else False
 ```
 
-2. Adjust the compiler flags in nvcc key of extra_compile_args flag to remove any nvcc-specific flags (ie. not supported by hipcc) when building for ROCm. Eg:
+2. Adjust the compiler flags in `nvcc` key of `extra_compile_args` flag to remove any nvcc-specific flags (ie. not supported by hipcc) when building for ROCm. Eg:
 
 ```
 nvcc_flags=['-O3'] + version_dependent_macros
