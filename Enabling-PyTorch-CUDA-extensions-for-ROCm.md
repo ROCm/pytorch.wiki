@@ -1,5 +1,5 @@
 # Requirements:
-1. Extension build script, eg. setup.py, should use the `torch.utils.cpp_extension.CUDAExtension` class to build the extension.
+1. Extension build script, eg. setup.py, should use the [`torch.utils.cpp_extension.CUDAExtension`](https://pytorch.org/tutorials/advanced/cpp_extension.html#integrating-a-c-cuda-operation-with-pytorch) class to build the extension.
 1. PyTorch version > 1.8 or newer than Dec 2 commit [5f62308](https://github.com/pytorch/pytorch/commit/5f62308).
 
 # How hipification works for PyTorch extensions:
