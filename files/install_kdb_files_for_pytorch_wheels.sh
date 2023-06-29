@@ -47,7 +47,7 @@ if [[ -f /etc/lsb-release ]]; then
     for arch in "${GFX_ARCHS[@]}"; do
         # Download MIOpen .kdbs for ROCm version and GPU architecture on ubuntu
         echo "Downloading .kdb files for rocm-$ROCM_VERSION ($arch arch) ..."
-        if ! wget -q -r -np -nd -A miopenkernels-$arch*kdb_*$DISTRIB_RELEASE*deb \
+        if ! wget -q -r -np -nd -A miopen-hip-$arch*kdb_*$DISTRIB_RELEASE*deb \
             https://repo.radeon.com/rocm/apt/$ROCM_VERSION/pool/main/m/; then
             echo "ERROR: Failed to download MIOpen kernel database files"
             exit 1
@@ -65,7 +65,7 @@ elif [[ -f /etc/centos-release ]]; then
     for arch in "${GFX_ARCHS[@]}"; do
         # Download MIOpen .kdbs for ROCm version and GPU architecture on centos
         echo "Downloading .kdb files for rocm-$ROCM_VERSION ($arch arch) ..."
-        if ! wget -q -r -np -nd -A miopenkernels-$arch*kdb-*rpm \
+        if ! wget -q -r -np -nd -A miopen-hip-$arch*kdb-*rpm \
             https://repo.radeon.com/rocm/yum/$ROCM_VERSION/main; then
             echo "Failed to download MIOpen kernel database files"
             exit 1
