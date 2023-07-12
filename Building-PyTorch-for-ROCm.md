@@ -9,7 +9,7 @@ The following steps can be used to setup PyTorch with ROCm support inside a dock
 An install of the latest released ROCm version is recommended.
 
 1) **Follow the instructions from ROCm installation page to install the baseline ROCm driver**<br>
-https://rocmdocs.amd.com/en/latest/Installation_Guide/Installation-Guide.html
+https://rocm.docs.amd.com/en/latest/deploy/linux/quick_start.html
 
 ### Option 1 (Recommended) : Use docker image with PyTorch pre-installed
 
