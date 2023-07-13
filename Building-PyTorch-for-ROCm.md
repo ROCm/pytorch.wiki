@@ -30,7 +30,7 @@ This will automatically download the image if it does not exist on the host. You
 
 3) **Start a docker container using the downloaded image:**<br>
 `docker run -it -u root -v $HOME:/data --privileged --device=/dev/kfd --device=/dev/dri --group-add video --ipc=host --shm-size 8G rocm/pytorch:latest-base`<br>
-Note: This will mount your host home directory on `/data` in the container.
+Note: This will mount your host home directory on `/data` in the container.<br>
 Note: We start the docker container as `root` user to enable GPUs to be visible inside the container regardless of the driver installation on bare metal.
 
 4) **Clone PyTorch repository:**<br>
