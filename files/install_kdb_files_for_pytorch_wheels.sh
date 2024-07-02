@@ -28,14 +28,44 @@ fi
  
 # Print variable overview
 echo "ROCM version: $ROCM_VERSION"
-echo "GFX architectures: ${GFX_ARCHS[@]}"
+echo "GFX architectures: ${GFX_ARCHS[*]}"
 echo "PyTorch installation path: $TORCH_INSTALL_PATH"
  
 # Create directory for extraction
 EXTRACT_DIR=extract_miopen_dbs
 rm -rf $EXTRACT_DIR
 mkdir -p "$EXTRACT_DIR" && cd "$EXTRACT_DIR"
- 
+
+# Get package repo url
+if [[ -f /etc/lsb-release ]]; then
+    URL_SUFFIX="apt/$ROCM_VERSION/pool/main/m/"
+else
+    URL_SUFFIX="yum/$ROCM_VERSION/main/"
+fi
+
+# Verify whether GFX_ARCH kdb files exist
+PKG_URL="https://repo.radeon.com/rocm/$URL_SUFFIX"
+
+readarray -t AVAILABLE_KDBS < <(curl -s "$PKG_URL" \
+    | grep -oP '(?<=href=")[^"]*' \
+    | grep -o 'gfx[^kdb]*' \
+    | sort -u)
+
+# Do we need double square bracket
+if [[ $? -ne 0 ]] || [ -z "$AVAILABLE_KDBS" ]; then
+    echo "Error: Unable to find kdb files from $PKG_URL. The URL may be inaccessible"
+    exit 1
+fi
+
+for arch in "${GFX_ARCHS[@]}"; do
+    if ! echo "${AVAILABLE_KDBS[@]}" | grep -q "$arch"; then
+        echo "Warning: $arch arch does not have kdb files (${AVAILABLE_KDBS[*]} available in ROCm $ROCM_VERSION)"
+    fi
+
+    # Use new array
+
+done
+
 if [[ -f /etc/lsb-release ]]; then
     # Exit if not 20.04 or 22.04
     source /etc/lsb-release
@@ -43,8 +73,8 @@ if [[ -f /etc/lsb-release ]]; then
         echo "ERROR: Unsupported Ubuntu version."
         exit 1
     fi
- 
-    for arch in "${GFX_ARCHS[@]}"; do
+    
+    for arch in "${GFX_ARCHS[@]}"; do  # Use new array of available archs
         # Download MIOpen .kdbs for ROCm version and GPU architecture on ubuntu
         echo "Downloading .kdb files for rocm-$ROCM_VERSION ($arch arch) ..."
         if ! wget -q -r -np -nd -A miopen-hip-$arch*kdb_*$DISTRIB_RELEASE*deb \
