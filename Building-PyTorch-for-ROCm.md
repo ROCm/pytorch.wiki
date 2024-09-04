@@ -101,6 +101,8 @@ Similarly, you can run other individual test suites by replacing `test_nn.py` ab
 3) **Running pytorch-micro-benchmarking**<br>
 Another short and good way to test your PyTorch installation is by cloning https://github.com/ROCmSoftwarePlatform/pytorch-micro-benchmarking and running:<br>
 `python3 micro_benchmarking_pytorch.py --network resnet50`
+To test PyTorch compile mode,
+`python3 micro_benchmarking_pytorch.py --network resnet50 --compile`
 
 ## Try PyTorch examples
 1) **Clone the PyTorch examples repository:**<br>
