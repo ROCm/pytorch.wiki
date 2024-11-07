@@ -37,11 +37,13 @@ rm -rf $EXTRACT_DIR
 mkdir -p "$EXTRACT_DIR" && cd "$EXTRACT_DIR"
  
 if [[ -f /etc/lsb-release ]]; then
-    # Exit if not 20.04 or 22.04
+    # Exit if not 20.04, 22.04, or 24.04
     source /etc/lsb-release
     if [[ "$DISTRIB_RELEASE" != "20.04" && "$DISTRIB_RELEASE" != "22.04" ]]; then
-        echo "ERROR: Unsupported Ubuntu version."
-        exit 1
+        if [[ $ROCM_VERSION < 6.2 && "$DISTRIB_RELEASE" == "24.04" ]]; then
+             echo "ERROR: Unsupported Ubuntu version."
+             exit 1
+        fi
     fi
  
     for arch in "${GFX_ARCHS[@]}"; do
