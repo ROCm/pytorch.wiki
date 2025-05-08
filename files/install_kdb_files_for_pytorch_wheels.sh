@@ -62,12 +62,12 @@ if [[ -f /etc/lsb-release ]]; then
             echo -e "ERROR: No MIOpen kernel database files found for $arch\nPlease check https://repo.radeon.com/rocm/apt/$ROCM_VERSION/pool/main/m/ for supported architectures"
             exit 1
         fi
+    done
  
-        # Extract all .deb files to local directory
-        echo "Extracting deb packages for $arch ..."
-        for deb_file in `ls *deb`; do
-            dpkg-deb -xv "$deb_file" . > /dev/null 2>&1
-        done
+    # Extract all .deb files to local directory
+    echo "Extracting deb packages for ${GFX_ARCHS[@]} ..."
+    for deb_file in `ls *deb`; do
+        dpkg-deb -xv "$deb_file" . > /dev/null 2>&1
     done
  
 elif [[ -f /etc/centos-release || -f /etc/redhat-release ]]; then
@@ -84,16 +84,17 @@ elif [[ -f /etc/centos-release || -f /etc/redhat-release ]]; then
         wget -q -r -np -nd -A miopen-hip-$arch*kdb-*rpm \
             https://repo.radeon.com/rocm/rhel${RHEL_MAJOR_VERSION}/$ROCM_VERSION/main
 
+        # Check if files were downloaded. No KDB files in repo.radeon will result in error.
         if ! ls miopen-hip-$arch*kdb-*rpm 1> /dev/null 2>&1; then
 	    echo -e "ERROR: No MIOpen kernel database files found for $arch\nPlease check https://repo.radeon.com/rocm/rhel${RHEL_MAJOR_VERSION}/$ROCM_VERSION/main for supported architectures"
             exit 1
         fi
+    done
  
-        # Extract all RPM files to current directory
-        echo "Extracting rpm packages for $arch ..."
-        for rpm_file in `ls *rpm`; do
-            rpm2cpio "$rpm_file" | cpio -idmv 2> /dev/null
-        done
+    # Extract all RPM files to current directory
+    echo "Extracting rpm packages for ${GFX_ARCHS[@]} ..."
+    for rpm_file in `ls *rpm`; do
+        rpm2cpio "$rpm_file" | cpio -idmv 2> /dev/null
     done
 else
     echo "ERROR: Unsupported operating system."
