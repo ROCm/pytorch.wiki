@@ -1,11 +1,15 @@
 #!/bin/bash
  
 set -e
+
+ver() {
+    printf "%3d%03d%03d%03d" $(echo "$1" | tr '.' ' ');
+}
  
 # Sets GFX_ARCH to default if not set
 if [ -z "$GFX_ARCH" ]; then
     echo "WARNING: missing env var GFX_ARCH, using default (this will take longer)"
-    GFX_ARCHS=("gfx900" "gfx906" "gfx908" "gfx90a" "gfx1030")
+    GFX_ARCHS=("gfx900" "gfx906" "gfx908" "gfx90a" "gfx942" "gfx1030")
 else
     # Convert ; seperated string to array
     IFS=';' read -ra GFX_ARCHS <<< "$GFX_ARCH"
@@ -40,7 +44,7 @@ if [[ -f /etc/lsb-release ]]; then
     # Exit if not 20.04, 22.04, or 24.04
     source /etc/lsb-release
     if [[ "$DISTRIB_RELEASE" != "20.04" && "$DISTRIB_RELEASE" != "22.04" ]]; then
-        if [[ $ROCM_VERSION < 6.2 && "$DISTRIB_RELEASE" == "24.04" ]]; then
+        if [[ "$ROCM_VERSION" != "latest" && $(ver $ROCM_VERSION) -lt $(ver 6.2) && "$DISTRIB_RELEASE" == "24.04" ]]; then
              echo "ERROR: Unsupported Ubuntu version."
              exit 1
         fi
@@ -49,9 +53,12 @@ if [[ -f /etc/lsb-release ]]; then
     for arch in "${GFX_ARCHS[@]}"; do
         # Download MIOpen .kdbs for ROCm version and GPU architecture on ubuntu
         echo "Downloading .kdb files for rocm-$ROCM_VERSION ($arch arch) ..."
-        if ! wget -q -r -np -nd -A miopen-hip-$arch*kdb_*$DISTRIB_RELEASE*deb \
-            https://repo.radeon.com/rocm/apt/$ROCM_VERSION/pool/main/m/; then
-            echo "ERROR: Failed to download MIOpen kernel database files"
+        wget -q -r -np -nd -A miopen-hip-$arch*kdb_*$DISTRIB_RELEASE*deb \
+            https://repo.radeon.com/rocm/apt/$ROCM_VERSION/pool/main/m/
+
+        # Check if files were downloaded. No KDB files in repo.radeon will result in error.
+        if ! ls miopen-hip-$arch*kdb_*$DISTRIB_RELEASE*deb 1> /dev/null 2>&1; then
+            echo -e "ERROR: No MIOpen kernel database files found for $arch\nPlease check https://repo.radeon.com/rocm/apt/$ROCM_VERSION/pool/main/m/ for supported architectures"
             exit 1
         fi
  
