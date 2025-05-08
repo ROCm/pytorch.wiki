@@ -67,6 +67,7 @@ if [[ -f /etc/lsb-release ]]; then
     # Extract all .deb files to local directory
     echo "Extracting deb packages for ${GFX_ARCHS[@]} ..."
     for deb_file in `ls *deb`; do
+        echo "Extracting $deb_file..."
         dpkg-deb -xv "$deb_file" . > /dev/null 2>&1
     done
  
@@ -81,12 +82,12 @@ elif [[ -f /etc/centos-release || -f /etc/redhat-release ]]; then
     for arch in "${GFX_ARCHS[@]}"; do
         # Download MIOpen .kdbs for ROCm version and GPU architecture on centos
         echo "Downloading .kdb files for rocm-$ROCM_VERSION ($arch arch) ..."
-        wget -q -r -np -nd -A miopen-hip-$arch*kdb-*rpm \
+        wget -q -r -np -nd -A miopen-hip-$arch*kdb-[0-9]*rpm \
             https://repo.radeon.com/rocm/rhel${RHEL_MAJOR_VERSION}/$ROCM_VERSION/main
 
         # Check if files were downloaded. No KDB files in repo.radeon will result in error.
         if ! ls miopen-hip-$arch*kdb-*rpm 1> /dev/null 2>&1; then
-	    echo -e "ERROR: No MIOpen kernel database files found for $arch\nPlease check https://repo.radeon.com/rocm/rhel${RHEL_MAJOR_VERSION}/$ROCM_VERSION/main for supported architectures"
+            echo -e "ERROR: No MIOpen kernel database files found for $arch\nPlease check https://repo.radeon.com/rocm/rhel${RHEL_MAJOR_VERSION}/$ROCM_VERSION/main for supported architectures"
             exit 1
         fi
     done
@@ -94,6 +95,7 @@ elif [[ -f /etc/centos-release || -f /etc/redhat-release ]]; then
     # Extract all RPM files to current directory
     echo "Extracting rpm packages for ${GFX_ARCHS[@]} ..."
     for rpm_file in `ls *rpm`; do
+        echo "Extracting $rpm_file..."
         rpm2cpio "$rpm_file" | cpio -idmv 2> /dev/null
     done
 else
