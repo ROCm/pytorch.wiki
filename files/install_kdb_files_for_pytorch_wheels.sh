@@ -43,6 +43,7 @@ mkdir -p "$EXTRACT_DIR" && cd "$EXTRACT_DIR"
 if [[ -f /etc/lsb-release ]]; then
     # Exit if not 20.04, 22.04, or 24.04
     source /etc/lsb-release
+    echo "DISTRIB_RELEASE: $DISTRIB_RELEASE"
     if [[ "$DISTRIB_RELEASE" != "20.04" && "$DISTRIB_RELEASE" != "22.04" ]]; then
         if [[ "$ROCM_VERSION" != "latest" && $(ver $ROCM_VERSION) -lt $(ver 6.2) && "$DISTRIB_RELEASE" == "24.04" ]]; then
              echo "ERROR: Unsupported Ubuntu version."
@@ -69,14 +70,22 @@ if [[ -f /etc/lsb-release ]]; then
         done
     done
  
-elif [[ -f /etc/centos-release ]]; then
+elif [[ -f /etc/centos-release || -f /etc/redhat-release ]]; then
     # Centos kdbs
+    source /etc/os-release && RHEL_VERSION="$VERSION_ID"
+    RHEL_MAJOR_VERSION=${RHEL_VERSION%%.*}
+    echo "RHEL_VERSION: $RHEL_VERSION; RHEL_MAJOR_VERSION: $RHEL_MAJOR_VERSION"
+    if [[ ! "$RHEL_VERSION" =~ ^(8|9) ]]; then
+        echo "ERROR: Unsupported CentOS/RHEL release"
+    fi
     for arch in "${GFX_ARCHS[@]}"; do
         # Download MIOpen .kdbs for ROCm version and GPU architecture on centos
         echo "Downloading .kdb files for rocm-$ROCM_VERSION ($arch arch) ..."
-        if ! wget -q -r -np -nd -A miopen-hip-$arch*kdb-*rpm \
-            https://repo.radeon.com/rocm/yum/$ROCM_VERSION/main; then
-            echo "Failed to download MIOpen kernel database files"
+        wget -q -r -np -nd -A miopen-hip-$arch*kdb-*rpm \
+            https://repo.radeon.com/rocm/rhel${RHEL_MAJOR_VERSION}/$ROCM_VERSION/main
+
+        if ! ls miopen-hip-$arch*kdb-*rpm 1> /dev/null 2>&1; then
+	    echo -e "ERROR: No MIOpen kernel database files found for $arch\nPlease check https://repo.radeon.com/rocm/rhel${RHEL_MAJOR_VERSION}/$ROCM_VERSION/main for supported architectures"
             exit 1
         fi
  
